@@ -12,18 +12,13 @@ CMO（Issue #1）からの題材候補は、この時点では無し。上の5�
 | # | 冒頭の問い（見る人の違和感） | 事例と日付 | 数字 | 情報源 | 3条件 | 型 |
 |---|---|---|---|---|---|---|
 | 1 | 「まずい」と言われた炭酸が、なぜ過去最速で売れた？ | サントリー「ギルティ炭酸 NOPE」2026-03 発売、9/2 に発表 | 発売150日で出荷1億本。認知率62%（新商品の平均は約30%） | [サントリー](https://www.suntory.co.jp/softdrink/news/pr/article/2026/SBF1732.html)・[AdverTimes](https://advertimes.com/20260903/article556400) | ○○○ | 新事例型 |
-| 2 | 6割の商品を値上げしたのに、なぜ客が増えた？ | 日本マクドナルド 2026-02-25 に約6割の商品を10〜50円値上げ | 1〜3月の既存店客数 +4.8%（売上 +7.3%） | [流通ニュース](https://www.ryutsuu.biz/accounts/s051217.html)・[決算短信](https://www2.jpx.co.jp/disc/27020/140120260508520548.pdf) | ○○○ | 新事例型（題材の核＝期間限定商品。EP06 の価格とは別角度） |
-| 5 | 最後の画面で値段が上がるチケット、いくらの罰になった？ | StubHub × FTC「手数料ルール」違反で和解 2026-04-09 | 1,000万ドルの返金（違反は3日間） | [TechCrunch](https://techcrunch.com/2026/04/09/stubhub-to-pay-10m-to-settle-ftc-allegations-over-deceptive-ticket-pricing/)・[JD Supra](https://www.jdsupra.com/legalnews/ftc-v-stubhub-10-million-settlement-8021470/) | ○○○ | 新事例型（u08 の解約画面と同じ「画面の仕掛け」系。2週以上空ける） |
-| 6 | 栄養ドリンクでもないのに、なぜ大人がミロを買い始めた？ | 麦芽飲料（ミロなど）2026年上半期 | 販売金額 前年比 約1.5倍（151%／155%） | [東洋経済](https://toyokeizai.net/articles/-/951954)・[薬事日報](https://www.yakuji.co.jp/?p=136887) | ○○○ | 新事例型（SNS の健康イメージ） |
 | 7 | 「#PR」を付けなかった72件の投稿、何が問題だった？ | 写真加工アプリ「SNOW」へのステマ措置命令 2026-08-06 | 依頼投稿72件 | [消費者庁 資料](https://www.caa.go.jp/notice/assets/representation_260626_01.pdf)・[熊本日日新聞](https://kumanichi.com/articles/2022748) | ○○○ | 新事例型 |
 | 8 | 星5のレビュー、書いていたのは誰だった？ | 身長サプリ TruHeight × FTC（2026-04 提案・07 確定） | 社員らが書いた5つ星レビューが数千件。命令額400万ドル（大半は支払い猶予） | [FTC](https://www.ftc.gov/news-events/news/press-releases/2026/04/ftc-takes-action-against-truheight-deceptive-unsubstantiated-advertising-supposed-height-enhancing)・[NutraIngredients](https://www.nutraingredients.com/Article/2026/07/22/ftc-finalizes-truheight-order-over-supplement-growth-claims/) | ○○△ | ハイブリッド（u03 の星4.2の続き） |
-| 10 | スタバは何を変えて、客を取り戻した？ | Starbucks「Back to Starbucks」（手書きの名前・メニュー約3割削減など） | 米国の既存店の客数 +4.2%（2026年4〜6月期）。2025年10〜12月期に8四半期ぶりの客数増 | [Starbucks IR](https://investor.starbucks.com/news/financial-releases/news-details/2026/Starbucks-Reports-Q3-Fiscal-Year-2026-Results/default.aspx)・[SEC 8-K](https://www.sec.gov/Archives/edgar/data/0000829224/000082922426000129/sbux-06282026xearningsrele.htm)・[NRN](https://www.nrn.com/quick-service/10-changes-brian-niccol-is-making-to-bring-back-starbucks-success) | ○○○ | 新事例型 |
 | 11 | 物価高なのに、なぜ高いビールが売れた？ | キリン「グッドエール」2025-10 発売、2026-08-07 に発表 | 約10か月で1億本。過去15年の高価格帯ビールで最も好調 | [キリン（マイナビ）](https://news.mynavi.jp/article/20260115-3979042/)・[グルメ Watch](https://gourmet.watch.impress.co.jp/docs/news/2090410.html) | ○○△ | ハイブリッド（「小さなぜいたく」の理由が弱いので、古典の「中間の値段が選ばれる（妥協効果）」を説明役に） |
 | 12 | 値段そのまま中身が減る「ステルス値上げ」、気づいている人は何割？ | 2026年の食品値上げ（帝国データバンク）とマクロミルの調査 | 2026年の値上げは2万187品目。ステルス値上げに気づいている人は90% | [nippon.com（帝国DB）](https://www.nippon.com/ja/japan-data/h02899/)・[マイナビ（マクロミル）](https://news.mynavi.jp/article/20260917-4983023/) | ○○○ | 新事例型 |
 | 13 | 「今だけ半額」の表示、何件が処分された？ | 消費者庁「令和7年度 景品表示法の運用状況」2026-05-28 | 措置命令13件のうち、有利誤認（お得に見せる表示）が8件 | [ECのミカタ](https://ecnomikata.com/ecnews/ec_site_operation/50694/)・[消費者庁 執行状況](https://www.caa.go.jp/notice/enforcement/2026/) | ○○○ | 新事例型（u10 の No.1 表示とは別の論点。2週以上空ける） |
 | 14 | 値上げしたのに、なぜ解約されない？ | Spotify 2026-01 に米国で8%値上げ（月13ドル） | 1〜3月期に有料会員 +300万人（2.93億人）。経営陣は解約に「驚きなし」 | [The Streamable](https://thestreamable.com/spotify-q1-2026-earnings)・[City AM](https://www.cityam.com/?p=2398661) | ○○△ | ハイブリッド（乗り換えコスト。プレイリストが人質） |
 | 15 | 還元率が下がったのに、なぜポイントアプリをやめない？ | PayPay カード 2026-06 に基本還元率 1.5%→1.0% | 還元率 1.5%→1.0% | [ペイメントナビ](https://paymentnavi.com/?p=178457)・[coki](https://coki.jp/article/column/83119/) | ○△△ | ハイブリッド（洗車のスタンプカード実験〈Nunes & Drèze 2006〉を主役に。実験の数字は論文本体で確認してから） |
-| 16 | 駅前にガチャガチャ専門店が増えたのはなぜ？ | 玩具店市場 2025年度（帝国データバンク） | 市場は7,620億円（+8.6%）。ガチャ・トレカ専門店のシェアが9.9%→27.5% | [マネクリ（帝国DB）](https://media.monex.co.jp/articles/-/29987)・[kabu.com](https://kabu.com/kabuyomu/market/1401.html) | ○○○ | 新事例型 |
 | 17 | 値上げしないと言っていた店が、なぜ最高益を出せた？ | サイゼリヤ 2026年8月期決算（2026-10-14） | 売上 3,014億円（+17.4%）。既存店の客数・客単価ともに増加 | [決算短信（JPX）](https://www2.jpx.co.jp/disc/75810/081220261012549130_tse-acedjpsm-75810-20261014375810-ixbrl.htm)・[流通ニュース](https://www.ryutsuu.biz/accounts/s071512.html) | ○○○ | 新事例型（核は「値上げしない」の中身。要確認） |
 | 18 | 1回の買い物は小さくなったのに、なぜ過去最高？ | Amazon プライムデー 2026（6/23〜26） | 米国オンライン支出 264億ドル（+9.3%）。1回の注文額は減少 | [Chain Store Age（Adobe）](https://chainstoreage.com/adobe-prime-day-break-records-263b-online-sales)・[Tinuiti](https://tinuiti.com/blog/amazon/prime-day-recap/) | ○○○ | 新事例型（u08 と同じアマゾン。2週以上空ける） |
 | 20 | 「推し」にいくら使っている？ | 推し活総研の推計（2026-03）・レジャー白書2026（2026-10） | 推し活市場 約4.1兆円。余暇市場 78兆円（+3.9%）を推し活が押し上げ | [ネットショップ担当者フォーラム](https://netshop.impress.co.jp/n/2026/03/31/15839)・[トラベルボイス（レジャー白書）](https://www.travelvoice.jp/20261028-160749) | ○△△ | ハイブリッド（推計の作り方が各社でちがう。数字は1つに絞る） |
@@ -38,6 +33,8 @@ CMO（Issue #1）からの題材候補は、この時点では無し。上の5�
 
 | 題材 | 理由 | 足りないもの |
 |---|---|---|
+| 日本マクドナルド：約6割の商品を値上げしたのに客数 +4.8%（旧 #2） | 2026-11-30 に再確認したら、流通ニュースの記事に値上げ・客数の数字が無かった。決算短信とマクドナルド公式は取得できない（403） | 客数・値上げの数字が載った2つの情報源 |
+| 玩具店市場 7,620億円・ガチャ専門店のシェア 9.9%→27.5%（旧 #16） | 2026-11-30 に再確認したら、挙げていた2つの記事（マネクリ・kabu.com）にこの数字が無く、帝国データバンクの報告も見つからない。記事にあるのはカプセルトイ市場 1,960億円（+39%・日本カプセルトイ協会） | 数字を差し替えて作り直す（カプセルトイ市場 1,960億円なら2サイトで一致） |
 | 八代目儀兵衛：AI の回答に出る割合 8.2%→20.3%（AI 検索対策） | 情報源が1つ（Web担当者Forum のセミナーレポート） | 2つめの情報源 |
 | バンダイ「めじるしアクセサリー」1.2億個（日経トレンディ1位） | 1.2億個が他の情報源で見つからない | バンダイの発表 |
 | 消費者庁の解約の行動実験（2026-06）：妨げがあると解約率 38.5%→26.5% | 二次情報しかない | 消費者庁の概要版 PDF の数字 |
@@ -68,3 +65,6 @@ CMO（Issue #1）からの題材候補は、この時点では無し。上の5�
 | u15 | Duolingo のストリーク復活（候補 #3） | 2026-06 |
 | u16 | Netflix の広告付きプラン（候補 #4） | 2026-05 |
 | u17 | TikTok Shop（日本）の半年（候補 #9） | 2026-02 |
+| u18 | 麦芽飲料が売れたものランキング1位（候補 #6 を差し替え。「大人が飲み始めた」は確かめられず、理由は品切れの反動・実質値上げ） | 2026-06 |
+| u19 | スターバックスの客数 +4.2%・カップの手書きの名前（候補 #10） | 2026-07 |
+| u20 | チケット転売サイトの隠れ手数料と FTC の1,000万ドル（候補 #5） | 2026-04 |
