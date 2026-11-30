@@ -619,3 +619,4 @@
 - 対応：
   - u16：`ura_schedule.py` は20分以内の時刻を予約しないため、同じ道具の `set_at` で5分後（12:21Z）に公開予約し、**21:21 JST に公開済み**を API で確かめた（**私の判断**：「今夜すぐ」を、道具の公開予約の仕組みのまま満たす方法として）。`schedule.json` は u16 を `check: ok`（note つき）にした。
   - u17：`check: ok` にして `ura_schedule.py --apply` で `5bym4P2wgec`（_r3）に 12/1 18:00 の予約を入れた。旧版（mL1CD-AN-YA・7WAxiXidLz4）は非公開・予約なしのまま。
+- 報告：Issue #2 コメント 7278328802。
