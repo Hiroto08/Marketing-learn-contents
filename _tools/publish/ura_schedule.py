@@ -18,6 +18,8 @@ schedule.json の形式: {"playlist_id": null, "items": [{"id": "u01", "date": "
   チャツネの完成チェックが通るまで公開予約しない（その回から後ろの同じ種類も保留＝飛び級しない）。
   通ったら "check": "ok" に直して --apply。"check" が無い回は従来どおり（11/21 より前に作った回）。
   指示文に「公開後チェック」とある回は "check": "after"（予約してよい。公開直後にチャツネが確認する）。
+  番号順の例外（社長決裁 2026-12-08・Issue #2 コメント 7497974191「1-A」）：{"exception": "…理由…"} の回は、
+  番号順の検査から外し、前後の回を保留にもしない（チェックが通った順に、空いている日に出す）。
   時刻は series.json の series2.youtube_hour_jst（既定18時）。
 動画の判定は publish_manifest.json の videoId（uNN は shorts_build/short1/ 内、cNN は直下）。
 """
@@ -72,14 +74,15 @@ def load():
     for it in sc["items"]:
         d = item_dir(it["id"])
         rows.append({"id": it["id"], "kind": it["id"][0], "no": int(it["id"][1:]), "date": it["date"],
-                     "at": slot(it["date"]), "dir": d, "vid": video_id(d), "check": it.get("check")})
+                     "at": slot(it["date"]), "dir": d, "vid": video_id(d), "check": it.get("check"),
+                     "exc": bool(it.get("exception"))})
     return sc, rows
 
 
 def check_order(rows):
     errs = []
     for kind in "uct":   # u＝毎日の Short・c＝ケースファイル・t＝トレンド連動（種類ごとに番号順）
-        ks = sorted([r for r in rows if r["kind"] == kind], key=lambda r: r["no"])
+        ks = sorted([r for r in rows if r["kind"] == kind and not r["exc"]], key=lambda r: r["no"])
         for a, b in zip(ks, ks[1:]):
             if a["at"] > b["at"]:   # 同じ日にまとめて出すのは可（§4.6 の2週目）。番号が後の回を先にしない
                 errs.append(f"{a['id']}（{a['date']}）→ {b['id']}（{b['date']}）が番号順に昇順でない")
@@ -160,16 +163,16 @@ def apply(tok, rows, vs, dry):
         v = vs.get(r["vid"])
         want = iso(r["at"])
         tag = f"{r['id']} {r['date']}"
-        if blocked[r["kind"]]:
+        if blocked[r["kind"]] and not r["exc"]:
             print(f"  {tag}: 保留（前の回が未アップ／未予約のため飛び級しない）")
             continue
         if not v:
             print(f"  {tag}: 未アップ → 以降の同種の回は保留")
-            blocked[r["kind"]] = True
+            blocked[r["kind"]] = blocked[r["kind"]] or not r["exc"]
             continue
         if r.get("check") == "pending" and v["status"]["privacyStatus"] != "public":
-            print(f"  {tag}: 完成チェック待ち（Issue #2。通ったら schedule.json の check を ok に）→ 以降の同種の回も保留")
-            blocked[r["kind"]] = True
+            print(f"  {tag}: 完成チェック待ち（Issue #2。通ったら schedule.json の check を ok に）" + ("（番号順の例外：後の回は止めない）" if r["exc"] else "→ 以降の同種の回も保留"))
+            blocked[r["kind"]] = blocked[r["kind"]] or not r["exc"]
             continue
         if v["status"]["privacyStatus"] == "public":
             print(f"  {tag}: 公開済み（触らない）")
@@ -180,7 +183,7 @@ def apply(tok, rows, vs, dry):
             continue
         if r["at"] <= dt.datetime.now(JST) + dt.timedelta(minutes=20):
             print(f"  {tag}: 予定時刻が過ぎている/近すぎる → 予約しない（schedule.json を直す）")
-            blocked[r["kind"]] = True
+            blocked[r["kind"]] = blocked[r["kind"]] or not r["exc"]
             continue
         print(f"  {tag}: {r['vid']} → {set_at(tok, v, want, dry)}")
 
