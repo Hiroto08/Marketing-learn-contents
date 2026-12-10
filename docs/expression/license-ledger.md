@@ -25,3 +25,5 @@
 |---|---|---|---|---|---|---|---|---|
 | 2026-11-13 | u01_jcpenney-sale（試作）・c01（試作） | jcpenney_store | 写真 | [File:JCPenney - Governor’s Square - Tallahassee, FL.jpg](https://commons.wikimedia.org/wiki/File:JCPenney_-_Governor%E2%80%99s_Square_-_Tallahassee,_FL.jpg) | FLGALine1999 | CC0 | 可 | 不要 |
 | 2026-11-13 | u09_costco-hotdog | costco_hotdog | 写真 | [File:20250523 192710 Costco hot dog Taichung Taiwan (horizontal).jpg](https://commons.wikimedia.org/wiki/File:20250523_192710_Costco_hot_dog_Taichung_Taiwan_(horizontal).jpg) | Saimmx | CC0 | 可 | 不要 |
+| 2026-12-10 | u24_capsule-toy | gashapon_machines | 写真 | [File:Gashapon Shop in Akihabara, Tokyo, Japan.jpg](https://commons.wikimedia.org/wiki/File:Gashapon_Shop_in_Akihabara,_Tokyo,_Japan.jpg) | Ubahnverleih | CC0 | 可 | 不要 |
+| 2026-12-10 | u23_furusato-nozei | toilet_paper | 写真 | [File:Roll of toilet paper with one sheet folded down in front.jpg](https://commons.wikimedia.org/wiki/File:Roll_of_toilet_paper_with_one_sheet_folded_down_in_front.jpg) | Derrick Coetzee (User:Dcoetzee) | CC0 | 可 | 不要 |

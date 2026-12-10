@@ -1,0 +1,21 @@
+{
+ "bgm": "bgm_a_calm.wav",
+ "events": [
+  [
+   0.0,
+   "question"
+  ],
+  [
+   4.04,
+   "number"
+  ],
+  [
+   19.4,
+   "answer"
+  ]
+ ],
+ "integrated_lufs": -14.24,
+ "true_peak": -1.2,
+ "vertical": true,
+ "total": 25.42
+}

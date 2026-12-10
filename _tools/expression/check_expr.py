@@ -11,7 +11,8 @@
   V4 Shorts（--plan があるとき）：最初のコマと最後のコマの絵が同じ（差 6.0 以下）
   M1 最初の動きが 2.0秒以内               M2 動きの無い時間の最長：長尺 12秒・Shorts 3秒 以内
 測るもの（--html があれば、画面の要素から）：
-  D1 文字の最小：長尺 42px・Shorts 48px（書き出し解像度で）
+  D1 文字の最小：長尺 42px・Shorts 48px（書き出し解像度で）。出典・AI生成の注釈（.k-note）は除く
+     （社長決裁 2026-11-27 で本文の半分以下＝30px。下限28px・半分以下は verify_shorts が検査する）
   D2 数字は、同じ画面の本文の 1.3 倍以上
   D3 Shorts：表現を当てたあとも、テロップが <br> の位置以外で折り返さない（数字を大きくすると行が延びるため）
 旧来のビルド（--expr なし）にも当てられる。その場合は「現状の測定」として使う（不合格でもビルドは止めない）。
@@ -122,6 +123,7 @@ const out=await p.evaluate(()=>{const res=[];document.querySelectorAll('section.
   const e=t.parentElement;const cs=getComputedStyle(e);if(cs.display==='none'||e.closest('[style*="display:none"]'))continue;
   let hidden=false;for(let a=e;a&&a!==s;a=a.parentElement){if(getComputedStyle(a).display==='none'){hidden=true;break;}}
   if(hidden)continue;
+  if(e.closest('.k-note'))continue;
   const fs=parseFloat(cs.fontSize);if(fs<min){min=fs;minTxt=txt.slice(0,14);}
   const isNum=e.matches('.hi:not(.ex-year),.jv,b.c-accent,.ex-num,.k-num,.ex-delta')&&/\d/.test(txt);
   if(isNum)num=Math.max(num,fs);else if(!e.closest('.ex-band,.ex-end,.ex-vis'))body=Math.max(body,fs);}

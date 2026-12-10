@@ -1,0 +1,107 @@
+{
+ "video": "u24_capsule-toy_short1_final.mp4",
+ "measure": {
+  "vertical": true,
+  "dur": 25.39,
+  "seam_diff": 6.0,
+  "I": -14.1,
+  "LRA": 2.0,
+  "TP": -1.2,
+  "head_0_3": -10.199999809265137,
+  "voice_minus_gap": 14.7,
+  "clarity_3_6k": -13.5,
+  "head_0_5": -11.0,
+  "tail_0_5": -23.200000762939453,
+  "first_motion": 0.25,
+  "longest_still": 2.75
+ },
+ "mix": {
+  "bgm": "bgm_a_calm.wav",
+  "events": [
+   [
+    0.0,
+    "question"
+   ],
+   [
+    4.04,
+    "number"
+   ],
+   [
+    19.4,
+    "answer"
+   ]
+  ],
+  "integrated_lufs": -14.24,
+  "true_peak": -1.2,
+  "vertical": true,
+  "total": 25.42
+ },
+ "result": [
+  {
+   "code": "S1",
+   "ok": true,
+   "text": "統合ラウドネス -14.1 LUFS（基準 −14.0±0.5）"
+  },
+  {
+   "code": "S2",
+   "ok": true,
+   "text": "トゥルーピーク -1.2 dBTP（基準 −1.0 以下）"
+  },
+  {
+   "code": "S3",
+   "ok": true,
+   "text": "冒頭0.3秒の音量 -10.2 dB（基準 −30 以上）"
+  },
+  {
+   "code": "S4",
+   "ok": true,
+   "text": "声のある所−間 14.7 dB（基準 10〜20）"
+  },
+  {
+   "code": "S5",
+   "ok": true,
+   "text": "3〜6kHz の比率 -13.5 dB（基準 −14 以上）"
+  },
+  {
+   "code": "S6",
+   "ok": true,
+   "text": "効果音 3個（上限 5）・最小間隔 4.0秒（基準 1.5 以上）・0.0秒に問いの音"
+  },
+  {
+   "code": "S7",
+   "ok": true,
+   "text": "つなぎ目：末尾0.5秒 -23.2 dB（基準 −35 以上＝無音の谷を作らない）"
+  },
+  {
+   "code": "M1",
+   "ok": true,
+   "text": "最初の動き 0.25秒（基準 2.0 以内）"
+  },
+  {
+   "code": "M2",
+   "ok": true,
+   "text": "動きの無い時間の最長 2.75秒（基準 3 以内）"
+  },
+  {
+   "code": "V4",
+   "ok": true,
+   "text": "ループの継ぎ目の絵：最初と最後のコマの差 6.0（基準 6.0 以下＝同じ絵で終わる）"
+  },
+  {
+   "code": "D1",
+   "ok": false,
+   "text": "文字の最小 30.0px（s2「出典：日本カプセルトイ協会（」。基準 48 以上）"
+  },
+  {
+   "code": "D3",
+   "ok": true,
+   "text": "テロップが <br> の位置以外で折り返さない：なし"
+  },
+  {
+   "code": "D2",
+   "ok": true,
+   "text": "数字が本文の1.3倍以上：数字のある 3枚のうち不合格 0枚 "
+  }
+ ],
+ "pass": false
+}

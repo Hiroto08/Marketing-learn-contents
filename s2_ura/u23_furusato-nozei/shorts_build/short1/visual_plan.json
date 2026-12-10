@@ -1,0 +1,41 @@
+{
+ "_note": "映像意図。plan_visuals.py の下書き → TODO を埋める → check_visual_plan.py を通す。数字・文字は台本にあるものだけ。",
+ "version": "v1",
+ "kind": "short",
+ "answer": "お得の中身が、ポイントから日用品へ移った",
+ "slides": {
+  "s1": {
+   "type": "photo",
+   "asset": "toilet_paper",
+   "focus": "50% 45%",
+   "intent": "写真：返礼品の日用品（トイレットペーパー）を冒頭に置き、答えへの伏線にする"
+  },
+  "s2": {
+   "type": "timeline",
+   "year": "2025",
+   "intent": "図解：いつの話かを年表で示す",
+   "sync": "s2-t1"
+  },
+  "s3": {
+   "type": "chart_drop",
+   "value": 4.6,
+   "before_label": "前の年",
+   "after_label": "2025年度",
+   "intent": "図解＋数字の強調：4.6% の変化を棒で見せる",
+   "direction": "up",
+   "sync": "s3-t1"
+  },
+  "s4": {
+   "type": "question",
+   "intent": "図解：何が人を呼んだのかという問いに疑問符を描く",
+   "sync": "s4-t1"
+  },
+  "s5": {
+   "type": "photo",
+   "asset": "toilet_paper",
+   "focus": "50% 45%",
+   "intent": "答え。冒頭と同じ写真に戻して、くり返しの継ぎ目をつなぐ",
+   "reset": true
+  }
+ }
+}

@@ -1,0 +1,48 @@
+{
+ "_note": "映像意図。plan_visuals.py の下書き → TODO を埋める → check_visual_plan.py を通す。数字・文字は台本にあるものだけ。",
+ "version": "v1",
+ "kind": "short",
+ "answer": "売るのは中身より、開ける一瞬",
+ "slides": {
+  "s1": {
+   "type": "chart_drop",
+   "value": 39.0,
+   "before_label": "前の年",
+   "after_label": "2025年度",
+   "intent": "図解＋数字の強調：39% の変化を棒で見せる",
+   "direction": "up"
+  },
+  "s2": {
+   "type": "compare_bars",
+   "a": 1410,
+   "b": 1960,
+   "a_text": "1410億円",
+   "b_text": "1960億円",
+   "a_label": "前の年",
+   "b_label": "2025年度",
+   "intent": "図解：前の年と2025年度の市場規模を棒で比べる",
+   "sync": "s2-t1"
+  },
+  "s3": {
+   "type": "photo",
+   "asset": "gashapon_machines",
+   "focus": "50% 50%",
+   "intent": "写真：ガチャガチャが並ぶ売り場で、誰が買うのかを想像させる",
+   "sync": "s3-t1"
+  },
+  "s4": {
+   "type": "question",
+   "intent": "図解：問いのスライド。疑問符を描く",
+   "sync": "s4-t1"
+  },
+  "s5": {
+   "type": "chart_drop",
+   "value": 39.0,
+   "before_label": "前の年",
+   "after_label": "2025年度",
+   "intent": "答え。冒頭と同じ絵に戻して、くり返しの継ぎ目をつなぐ",
+   "direction": "up",
+   "reset": true
+  }
+ }
+}

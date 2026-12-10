@@ -29,5 +29,35 @@
   "used_in": [
    "u09_costco-hotdog"
   ]
+ },
+ {
+  "id": "gashapon_machines",
+  "file": "gashapon_machines.jpg",
+  "source": "Wikimedia Commons",
+  "title": "File:Gashapon Shop in Akihabara, Tokyo, Japan.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Gashapon_Shop_in_Akihabara,_Tokyo,_Japan.jpg",
+  "artist": "Ubahnverleih",
+  "license": "CC0",
+  "orig_size": "5184x3456",
+  "fetched": "2026-12-10",
+  "credit": "",
+  "used_in": [
+   "u24_capsule-toy"
+  ]
+ },
+ {
+  "id": "toilet_paper",
+  "file": "toilet_paper.jpg",
+  "source": "Wikimedia Commons",
+  "title": "File:Roll of toilet paper with one sheet folded down in front.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Roll_of_toilet_paper_with_one_sheet_folded_down_in_front.jpg",
+  "artist": "Derrick Coetzee (User:Dcoetzee)",
+  "license": "CC0",
+  "orig_size": "4849x6753",
+  "fetched": "2026-12-10",
+  "credit": "",
+  "used_in": [
+   "u23_furusato-nozei"
+  ]
  }
 ]
