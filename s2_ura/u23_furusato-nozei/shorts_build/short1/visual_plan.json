@@ -6,9 +6,9 @@
  "slides": {
   "s1": {
    "type": "photo",
-   "asset": "toilet_paper",
-   "focus": "50% 45%",
-   "intent": "写真：返礼品の日用品（トイレットペーパー）を冒頭に置き、答えへの伏線にする"
+   "asset": "toilet_paper_rolls",
+   "focus": "40% 50%",
+   "intent": "写真：日用品（トイレットペーパー）の売り場を冒頭に置き、答えへの伏線にする。白一色の写真は動きが検出されず M1 で落ちたので、色の多い売り場に替えた"
   },
   "s2": {
    "type": "timeline",
@@ -32,8 +32,8 @@
   },
   "s5": {
    "type": "photo",
-   "asset": "toilet_paper",
-   "focus": "50% 45%",
+   "asset": "toilet_paper_rolls",
+   "focus": "40% 50%",
    "intent": "答え。冒頭と同じ写真に戻して、くり返しの継ぎ目をつなぐ",
    "reset": true
   }

@@ -54,12 +54,15 @@
 .ex-cmp{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;gap:34px;padding:30px 44px;}
 .ex-row{display:grid;grid-template-columns:1fr;gap:10px;}
 .ex-row .ex-cap{text-align:left;}
-.ex-hbar{height:56px;border-radius:10px;width:calc(var(--w) * 62%);transform-origin:left center;transform:scaleX(0);
+.ex-hbar{height:56px;border-radius:10px;width:calc(var(--w) * 100%);transform-origin:left center;transform:scaleX(0);
   animation:exGrow .8s var(--d0,0s) cubic-bezier(.2,.8,.2,1) forwards;animation-play-state:var(--go);}
 .ex-hbar-a{background:rgba(174,182,208,.55);} .ex-hbar-b{background:var(--ex-num);animation-delay:calc(var(--d0,0s) + .5s);}
 @keyframes exGrow{to{transform:scaleX(1)}}
 .ex-row{position:relative;}
-.ex-val{position:absolute;right:0;bottom:-6px;font-family:'Inter','Noto Sans JP',sans-serif;font-weight:900;font-size:76px;line-height:1;
+.ex-line{display:flex;align-items:flex-end;gap:24px;}
+.ex-track{flex:1 1 auto;min-width:0;}
+/* 値の文字は棒の後ろに並べる（棒が文字に重ならない。2026-12-10 u24 の目視で 1960億円 の 1 が隠れた） */
+.ex-val{flex:0 0 auto;min-width:40%;text-align:right;margin-bottom:-6px;font-family:'Inter','Noto Sans JP',sans-serif;font-weight:900;font-size:76px;line-height:1;
   color:var(--ex-num);opacity:0;animation:exHit .30s calc(var(--d0,0s) + .9s) cubic-bezier(.2,.8,.2,1) forwards;animation-play-state:var(--go);}
 .ex-dots.ex-nostrike .ex-dots-g{animation:none;}
 /* 図解：年表 */

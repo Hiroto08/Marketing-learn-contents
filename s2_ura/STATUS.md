@@ -1,6 +1,6 @@
 # 売れる仕組みの裏側｜公開状態（自動生成）
 
-> 生成 2026-12-09 09:16 JST・`python3 _tools/publish/ura_schedule.py`。予定は `s2_ura/schedule.json`、公開予約は `--apply`。Shorts＝毎日、ケースファイル（本編）＝週1。同じ種類の中で飛び級しない。
+> 生成 2026-12-10 11:13 JST・`python3 _tools/publish/ura_schedule.py`。予定は `s2_ura/schedule.json`、公開予約は `--apply`。Shorts＝毎日、ケースファイル（本編）＝週1。同じ種類の中で飛び級しない。
 
 - 再生リスト：https://www.youtube.com/playlist?list=PLAj-bgnY0vug
 
@@ -31,8 +31,10 @@
 | 12/01(火) | Short u17 | `u17_tiktok-shop` | `5bym4P2wgec` | 公開済み | 35 |
 | 12/04(金) | Short u18 | `u18_malt-drink` | `Ye_L3hpJoM8` | 非公開 | 0 |
 | 12/05(土) | Short u19 | `u19_starbucks-names` | `2QSxorzzJl0` | 非公開 | 0 |
-| 12/07(月) | Short u20 | `u20_hidden-fees` | `fb35hNXmnX0` | 公開済み | 1086 |
-| 12/09(水) | Short u22 | `u22_kirin-good-ale` | `PvLTq_Fn8ZQ` | 非公開 | 0 |
+| 12/07(月) | Short u20 | `u20_hidden-fees` | `fb35hNXmnX0` | 公開済み | 1265 |
+| 12/09(水) | Short u22 | `u22_kirin-good-ale` | `PvLTq_Fn8ZQ` | 公開済み | 1089 |
 | 12/10(木) | Short u21 | `u21_spotify-price` | `HOZ2_yeAiik` | 予約済み | 0 |
+| 12/11(金) | Short u23 | `u23_furusato-nozei` | `LRB4LFliqLc` | 予約済み | 0 |
+| 12/12(土) | Short u24 | `u24_capsule-toy` | `2AloC2CQYeM` | 非公開 | 0 |
 
 関連動画（各 Short → 同じ話のケースファイル）は、本編の公開後に統合運営側（チャツネ）がブラウザで代行する（Issue #1。ここでの手動設定は不要）。動画を差し替えたときは Issue #2 で新旧の videoId を報告する。

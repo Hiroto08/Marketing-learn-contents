@@ -38,8 +38,8 @@ def compare_bars(sid, p):
     a, b = float(p['a']), float(p['b'])
     m = max(a, b)
     return _wrap(sid, f'''<div class="ex-cmp">
-  <div class="ex-row"><div class="ex-cap">{_h.escape(p["a_label"])}</div><div class="ex-hbar ex-hbar-a" style="--w:{a/m:.3f}"></div><div class="ex-val">{_h.escape(p["a_text"])}</div></div>
-  <div class="ex-row"><div class="ex-cap">{_h.escape(p["b_label"])}</div><div class="ex-hbar ex-hbar-b" style="--w:{b/m:.3f}"></div><div class="ex-val">{_h.escape(p["b_text"])}</div></div></div>''', 'ex-vis-cmp')
+  <div class="ex-row"><div class="ex-cap">{_h.escape(p["a_label"])}</div><div class="ex-line"><div class="ex-track"><div class="ex-hbar ex-hbar-a" style="--w:{a/m:.3f}"></div></div><div class="ex-val">{_h.escape(p["a_text"])}</div></div></div>
+  <div class="ex-row"><div class="ex-cap">{_h.escape(p["b_label"])}</div><div class="ex-line"><div class="ex-track"><div class="ex-hbar ex-hbar-b" style="--w:{b/m:.3f}"></div></div><div class="ex-val">{_h.escape(p["b_text"])}</div></div></div></div>''', 'ex-vis-cmp')
 
 
 def dot_grid(sid, p):
