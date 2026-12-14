@@ -1,16 +1,16 @@
 {
   "c03_kirin-good-ale_final.mp4": {
-    "videoId": "VwQgZJvzagY",
-    "sha256": "38f54efad2f87155dba4801565c4daf192b46cc200ed9e1722494e2b9ed4e12e",
+    "videoId": "b_ilEPEfK3A",
+    "sha256": "a5f3da3d9b48f10d410c60656402818d42a9fc1a8a3523ee66c387fe86f3a6b8",
     "privacy": "private",
     "publishAt": null,
     "thumbSha256": "ddd3bb14caccf316c56295b800aa3751ef58d470fc25839453a543608788c594",
-    "supersededVideoId": null,
-    "uploadedAt": "2026-12-14T02:51:29Z",
-    "driveFileId": "1vYnHGL72U5lCwhF7So2utH8EyVVsaedd",
-    "driveSha256": "38f54efad2f87155dba4801565c4daf192b46cc200ed9e1722494e2b9ed4e12e",
-    "driveRev": 1,
-    "driveName": "c03_CASE FILE #03：物価高なのに、少し高いビールが1億本売れた理由【キリン グッドエール・酒税改正】.mp4",
-    "driveForVideoId": "VwQgZJvzagY"
+    "supersededVideoId": "VwQgZJvzagY",
+    "uploadedAt": "2026-12-14T02:56:36Z",
+    "driveRev": 2,
+    "driveFileId": "1w4xrC0spl-DtAAstM5FVOkZ41CWGXcTo",
+    "driveSha256": "a5f3da3d9b48f10d410c60656402818d42a9fc1a8a3523ee66c387fe86f3a6b8",
+    "driveName": "c03_CASE FILE #03：物価高なのに、少し高いビールが1億本売れた理由【キリン グッドエール・酒税改正】_r2.mp4",
+    "driveForVideoId": "b_ilEPEfK3A"
   }
 }

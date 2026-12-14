@@ -13,7 +13,7 @@
   "head_0_5": -13.100000381469727,
   "tail_0_5": -47.0,
   "first_motion": 0.25,
-  "longest_still": 11.0
+  "longest_still": 10.75
  },
  "mix": {
   "bgm": "bgm_a_calm.wav",
@@ -67,7 +67,7 @@
     "answer"
    ],
    [
-    186.35,
+    185.14,
     "number"
    ],
    [
@@ -75,7 +75,7 @@
     "turn"
    ]
   ],
-  "integrated_lufs": -14.25,
+  "integrated_lufs": -14.26,
   "true_peak": -1.1,
   "vertical": false,
   "total": 216.68
@@ -119,7 +119,7 @@
   {
    "code": "M2",
    "ok": true,
-   "text": "動きの無い時間の最長 11.0秒（基準 12 以内）"
+   "text": "動きの無い時間の最長 10.75秒（基準 12 以内）"
   },
   {
    "code": "D1",
