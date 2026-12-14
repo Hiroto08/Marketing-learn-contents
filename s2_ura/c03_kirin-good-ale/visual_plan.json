@@ -1,0 +1,63 @@
+{
+ "_note": "映像意図。plan_visuals.py の下書き → TODO を埋める → check_visual_plan.py を通す。数字・文字は台本にあるものだけ。",
+ "version": "v1",
+ "kind": "long",
+ "answer": "人は、全部を削るわけではない",
+ "slides": {
+  "s1": {
+   "type": "photo",
+   "asset": "TODO",
+   "intent": "背景に実写：グッドエール"
+  },
+  "s2": {
+   "type": "photo",
+   "asset": "TODO",
+   "intent": "背景に実写：グッドエール",
+   "sync": "s2-hd"
+  },
+  "s3": {
+   "type": "photo",
+   "asset": "TODO",
+   "intent": "背景に実写：グッドエール",
+   "sync": "s3-hd"
+  },
+  "s4": {
+   "type": "none",
+   "intent": "TODO：絵を足さない理由を書く（絵のあるスライドは半分以上）"
+  },
+  "s5": {
+   "type": "bar_cells",
+   "values": [
+    63.35,
+    54.25,
+    46.99,
+    54.25
+   ],
+   "intent": "数字のカードの下に棒を足して、63.35円と54.25円と46.99円と54.25円 の差を見せる"
+  },
+  "s6": {
+   "type": "photo",
+   "asset": "TODO",
+   "intent": "背景に実写：キリン",
+   "sync": "s6-flow"
+  },
+  "s7": {
+   "type": "none",
+   "intent": "TODO：絵を足さない理由を書く（絵のあるスライドは半分以上）"
+  },
+  "s8": {
+   "type": "none",
+   "intent": "TODO：絵を足さない理由を書く（絵のあるスライドは半分以上）"
+  },
+  "s9": {
+   "type": "photo",
+   "asset": "TODO",
+   "intent": "背景に実写：グッドエール",
+   "sync": "s9-banner"
+  },
+  "s10": {
+   "type": "none",
+   "intent": "TODO：絵を足さない理由を書く（絵のあるスライドは半分以上）"
+  }
+ }
+}
