@@ -27,3 +27,4 @@
 | 2026-11-13 | u09_costco-hotdog | costco_hotdog | 写真 | [File:20250523 192710 Costco hot dog Taichung Taiwan (horizontal).jpg](https://commons.wikimedia.org/wiki/File:20250523_192710_Costco_hot_dog_Taichung_Taiwan_(horizontal).jpg) | Saimmx | CC0 | 可 | 不要 |
 | 2026-12-10 | u24_capsule-toy | gashapon_machines | 写真 | [File:Gashapon Shop in Akihabara, Tokyo, Japan.jpg](https://commons.wikimedia.org/wiki/File:Gashapon_Shop_in_Akihabara,_Tokyo,_Japan.jpg) | Ubahnverleih | CC0 | 可 | 不要 |
 | 2026-12-10 | u23_furusato-nozei | toilet_paper_rolls | 写真 | [File:Toilet paper Poland.jpg](https://commons.wikimedia.org/wiki/File:Toilet_paper_Poland.jpg) | Wikited at English Wikipedia | Public domain | 可 | 不要 |
+| 2026-12-14 | c03_kirin-good-ale | beer_cans_japan | 写真 | [File:Beer selection, Maxima supermarket, Vilnius, Mindaugo g. 11, 2025.jpg](https://commons.wikimedia.org/wiki/File:Beer_selection,_Maxima_supermarket,_Vilnius,_Mindaugo_g._11,_2025.jpg) | Bdx | CC0 | 可 | 不要 |

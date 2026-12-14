@@ -59,5 +59,20 @@
   "used_in": [
    "u23_furusato-nozei"
   ]
+ },
+ {
+  "id": "beer_cans_japan",
+  "file": "beer_cans_japan.jpg",
+  "source": "Wikimedia Commons",
+  "title": "File:Beer selection, Maxima supermarket, Vilnius, Mindaugo g. 11, 2025.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Beer_selection,_Maxima_supermarket,_Vilnius,_Mindaugo_g._11,_2025.jpg",
+  "artist": "Bdx",
+  "license": "CC0",
+  "orig_size": "4032x3024",
+  "fetched": "2026-12-14",
+  "credit": "",
+  "used_in": [
+   "c03_kirin-good-ale"
+  ]
  }
 ]
