@@ -71,7 +71,7 @@
    ]
   },
   {
-   "html": "    <div class=\"pad-t\">\n      <div id=\"s4-hd\" class=\"sh se\">犯人①：削れない、小さなぜいたく</div>\n      <div id=\"s4-l1\" class=\"se aflow t-md\" style=\"margin-top:.3em;\"><span class=\"achip\">家・車など大きな買い物</span><span class=\"aarrow\">→</span><span class=\"achip\">後回し</span></div>\n      <div id=\"s4-l2\" class=\"se aflow t-md\" style=\"margin-top:.3em;\"><span class=\"achip\">毎日の楽しみ</span><span class=\"aarrow\">→</span><span class=\"achip on\">全部は削れない</span></div>\n      <div id=\"s4-banner\" class=\"se hl-banner\" style=\"margin-top:.4em;\">手の届くぜいたくに、お金を集める</div>\n      <div id=\"s4-note\" class=\"se note\" style=\"margin-top:.3em;\">景気が悪いときほど口紅が売れる、という見方（口紅効果）</div>\n    </div>",
+   "html": "    <div class=\"pad-t\">\n      <div id=\"s4-hd\" class=\"sh se\">犯人①：削れない、小さなぜいたく</div>\n      <div id=\"s4-l1\" class=\"se aflow t-md\" style=\"margin-top:.3em;\"><span class=\"achip\">家・車など大きな買い物</span><span class=\"aarrow\">→</span><span class=\"achip\">後回し</span></div>\n      <div id=\"s4-l2\" class=\"se aflow t-md\" style=\"margin-top:.3em;\"><span class=\"achip\">毎日の楽しみ</span><span class=\"aarrow\">→</span><span class=\"achip on\">全部は削れない</span></div>\n      <div id=\"s4-banner\" class=\"se hl-banner\" style=\"margin-top:.4em;\">手の届くぜいたくに、お金を集める</div>\n      <div id=\"s4-note\" class=\"se note\" style=\"margin-top:.3em;\">景気が悪いときほど口紅が売れる、という見方（口紅効果）</div>\n      <div id=\"s4-gift\" class=\"se t-md\" style=\"text-align:center;margin-top:.3em;\">ビール1缶の差は、わずか。<br><b class=\"c-accent\">自分へのご褒美</b>にする</div>\n    </div>",
    "narr": "犯人の1つ目は、小さなぜいたくです。家や車のような大きな買い物は、物価が上がると後回しにされます。けれど、毎日の楽しみまで、全部は削れません。ここが要です。景気が悪いときほど、口紅のような手の届くぜいたくが売れる、という見方があります。実は、ビール1缶なら、高いほうとの差はわずかです。だから、ここにお金を集めて、自分へのご褒美にする人が出てきます。",
    "steps": [
     [
@@ -93,6 +93,10 @@
     [
      "s4-note",
      "rv-fade"
+    ],
+    [
+     "s4-gift",
+     "rv-up"
     ]
    ]
   },
