@@ -27,8 +27,8 @@
    ]
   },
   {
-   "html": "    <div class=\"pad-t\">\n      <div id=\"s2-hd\" class=\"sh se\">事例：キリン グッドエール（2025年10月発売）</div>\n      <div id=\"s2-key1\" class=\"se t-lg\" style=\"text-align:center;\">1億本を超えたのは<span class=\"c-accent\">2026年8月</span></div>\n      <div id=\"s2-key2\" class=\"se t-md\" style=\"text-align:center;margin-top:.3em;\">飲まない人には「入口のビール」<br>よく飲む人には「もう一つの定番」</div>\n      <div id=\"s2-note\" class=\"se note\" style=\"margin-top:.4em;\">本数は350ml缶に直した数（会社の発表）</div>\n    </div>",
-   "narr": "グッドエールは、2025年10月に発売されたビールです。いつもの定番ビールより、少し高い値段の帯に置かれています。キリンは、ふだんビールを飲まない人には入口のビール、よく飲む人にはもう一つの定番ビールと位置づけています。1億本を超えたのは2026年8月で、本数は350ミリリットル缶に直した数です。",
+   "html": "    <div class=\"pad-t\">\n      <div id=\"s2-hd\" class=\"sh se\">事例：キリン グッドエール（2025年10月発売）</div>\n      <div id=\"s2-key1\" class=\"se t-lg\" style=\"text-align:center;\">1億本を超えたのは<span class=\"c-accent\">2026年8月</span></div>\n      <div id=\"s2-note\" class=\"se note\" style=\"margin-top:.3em;\">本数は350ml缶に直した数（会社の発表）</div>\n      <div id=\"s2-price\" class=\"se t-md\" style=\"text-align:center;margin-top:.3em;\">いつもの定番より、<b class=\"c-accent\">少し高い値段の帯</b></div>\n      <div id=\"s2-key2\" class=\"se t-md\" style=\"text-align:center;margin-top:.3em;\">飲まない人には「入口のビール」<br>よく飲む人には「もう一つの定番」</div>\n    </div>",
+   "narr": "グッドエールは、2025年10月に発売されたビールです。1億本を超えたのは2026年8月で、本数は350ミリリットル缶に直した数です。いつもの定番ビールより、少し高い値段の帯に置かれています。キリンは、ふだんビールを飲まない人には入口のビール、よく飲む人にはもう一つの定番ビールと位置づけています。",
    "steps": [
     [
      "s2-hd",
@@ -39,12 +39,16 @@
      "rv-scale"
     ],
     [
-     "s2-key2",
+     "s2-note",
+     "rv-fade"
+    ],
+    [
+     "s2-price",
      "rv-up"
     ],
     [
-     "s2-note",
-     "rv-fade"
+     "s2-key2",
+     "rv-up"
     ]
    ]
   },
