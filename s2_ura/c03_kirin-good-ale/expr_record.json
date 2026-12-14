@@ -5,15 +5,15 @@
   "dur": 216.7,
   "seam_diff": null,
   "I": -14.2,
-  "LRA": 3.1,
-  "TP": -1.6,
+  "LRA": 3.0,
+  "TP": -1.1,
   "head_0_3": -11.5,
   "voice_minus_gap": 15.2,
   "clarity_3_6k": -12.4,
-  "head_0_5": -13.199999809265137,
+  "head_0_5": -13.100000381469727,
   "tail_0_5": -47.0,
   "first_motion": 0.25,
-  "longest_still": 15.0
+  "longest_still": 11.0
  },
  "mix": {
   "bgm": "bgm_a_calm.wav",
@@ -27,7 +27,7 @@
     "turn"
    ],
    [
-    34.96,
+    24.35,
     "number"
    ],
    [
@@ -76,7 +76,7 @@
    ]
   ],
   "integrated_lufs": -14.25,
-  "true_peak": -1.6,
+  "true_peak": -1.1,
   "vertical": false,
   "total": 216.68
  },
@@ -89,7 +89,7 @@
   {
    "code": "S2",
    "ok": true,
-   "text": "トゥルーピーク -1.6 dBTP（基準 −1.0 以下）"
+   "text": "トゥルーピーク -1.1 dBTP（基準 −1.0 以下）"
   },
   {
    "code": "S3",
@@ -118,8 +118,8 @@
   },
   {
    "code": "M2",
-   "ok": false,
-   "text": "動きの無い時間の最長 15.0秒（基準 12 以内）"
+   "ok": true,
+   "text": "動きの無い時間の最長 11.0秒（基準 12 以内）"
   },
   {
    "code": "D1",
@@ -132,5 +132,5 @@
    "text": "数字が本文の1.3倍以上：数字のある 3枚のうち不合格 0枚 "
   }
  ],
- "pass": false
+ "pass": true
 }

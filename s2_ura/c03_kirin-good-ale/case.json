@@ -105,7 +105,7 @@
    ]
   },
   {
-   "html": "    <div class=\"pad-t\">\n      <div id=\"s5-hd\" class=\"sh se\">追い風：2026年10月、酒税がそろった</div>\n      <div id=\"s5-cells\" class=\"se jmini t-lg\" style=\"margin-top:.35em;\">\n        <div class=\"jcell\"><span class=\"jn\">ビール（これまで）</span><span class=\"jv\" style=\"color:#fff;\">63.35円</span></div>\n        <div class=\"jcell\"><span class=\"jn\">ビール（10月から）</span><span class=\"jv c-accent\">54.25円</span></div>\n      </div>\n      <div id=\"s5-key\" class=\"se t-md\" style=\"text-align:center;margin-top:.3em;\">ビールは<b class=\"c-accent\">9.10円の減税</b></div>\n      <div id=\"s5-cells2\" class=\"se jmini t-lg\" style=\"margin-top:.35em;\">\n        <div class=\"jcell\"><span class=\"jn\">発泡酒・新ジャンル（これまで）</span><span class=\"jv\" style=\"color:#fff;\">46.99円</span></div>\n        <div class=\"jcell\"><span class=\"jn\">発泡酒・新ジャンル（10月から）</span><span class=\"jv c-accent\">54.25円</span></div>\n      </div>\n      <div id=\"s5-note\" class=\"se note\" style=\"margin-top:.3em;\">350mlあたりの酒税</div>\n    </div>",
+   "html": "    <div class=\"pad-t\">\n      <div id=\"s5-hd\" class=\"sh se\">追い風：2026年10月、酒税がそろった（350mlあたり）</div>\n      <div id=\"s5-cells\" class=\"se jmini t-md\" style=\"margin-top:.25em;\">\n        <div class=\"jcell\"><span class=\"jn\">ビール（これまで）</span><span class=\"jv\" style=\"color:#fff;\">63.35円</span></div>\n        <div class=\"jcell\"><span class=\"jn\">ビール（10月から）</span><span class=\"jv c-accent\">54.25円</span></div>\n      </div>\n      <div id=\"s5-key\" class=\"se t-md\" style=\"text-align:center;margin-top:.3em;\">ビールは<b class=\"c-accent\">9.10円の減税</b></div>\n      <div id=\"s5-cells2\" class=\"se jmini t-md\" style=\"margin-top:.25em;\">\n        <div class=\"jcell\"><span class=\"jn\">発泡酒・新ジャンル（これまで）</span><span class=\"jv\" style=\"color:#fff;\">46.99円</span></div>\n        <div class=\"jcell\"><span class=\"jn\">発泡酒・新ジャンル（10月から）</span><span class=\"jv c-accent\">54.25円</span></div>\n      </div>\n    </div>",
    "narr": "次は、追い風の税金です。2026年10月、ビールの酒税は、350ミリリットルあたり63.35円から54.25円に下がりました。9.10円の減税です。反対に、発泡酒と新ジャンルは、46.99円から54.25円に上がりました。つまり、ビールの仲間の税金が、同じ額にそろったわけです。",
    "steps": [
     [
@@ -123,10 +123,6 @@
     [
      "s5-cells2",
      "rv-scale"
-    ],
-    [
-     "s5-note",
-     "rv-fade"
     ]
    ]
   },
@@ -201,7 +197,7 @@
    ]
   },
   {
-   "html": "    <div class=\"pad-t\">\n      <div id=\"s9-hd\" class=\"sh se\">まとめ</div>\n      <div id=\"s9-key\" class=\"se t-lg\" style=\"text-align:center;\">人は、全部を<br><span class=\"c-accent\">削るわけではない</span></div>\n      <div id=\"s9-flow\" class=\"se aflow t-md\" style=\"margin-top:.4em;\"><span class=\"achip\">小さなぜいたく</span><span class=\"aarrow\">＋</span><span class=\"achip on\">税がそろって差が縮む</span></div>\n      <div id=\"s9-cells\" class=\"se jmini t-md\" style=\"margin-top:.35em;\">\n        <div class=\"jcell\"><span class=\"jn\">ビールの酒税（10月から）</span><span class=\"jv c-accent\">54.25円</span></div>\n        <div class=\"jcell\"><span class=\"jn\">発泡酒・新ジャンル（10月から）</span><span class=\"jv c-accent\">54.25円</span></div>\n      </div>\n      <div id=\"s9-banner\" class=\"se hl-banner\" style=\"margin-top:.4em;\">約10カ月で1億本</div>\n    </div>",
+   "html": "    <div class=\"pad-t\">\n      <div id=\"s9-hd\" class=\"sh se\">まとめ</div>\n      <div id=\"s9-key\" class=\"se t-lg\" style=\"text-align:center;\">人は、全部を<br><span class=\"c-accent\">削るわけではない</span></div>\n      <div id=\"s9-cells\" class=\"se jmini t-md\" style=\"margin-top:.35em;\">\n        <div class=\"jcell\"><span class=\"jn\">ビールの酒税（10月から）</span><span class=\"jv c-accent\">54.25円</span></div>\n        <div class=\"jcell\"><span class=\"jn\">発泡酒・新ジャンル（10月から）</span><span class=\"jv c-accent\">54.25円</span></div>\n      </div>\n      <div id=\"s9-banner\" class=\"se hl-banner\" style=\"margin-top:.4em;\">約10カ月で1億本</div>\n    </div>",
    "narr": "まとめます。物価が上がっても、人は全部を削るわけではありません。小さなぜいたくには、お金が集まります。グッドエールの1億本は、税金が変わる前の数字です。そこへ、税金の一本化で、値段の差が縮まりました。",
    "steps": [
     [
@@ -211,10 +207,6 @@
     [
      "s9-key",
      "rv-scale"
-    ],
-    [
-     "s9-flow",
-     "rv-up"
     ],
     [
      "s9-cells",

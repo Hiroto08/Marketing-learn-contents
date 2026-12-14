@@ -1,0 +1,65 @@
+{
+ "bgm": "bgm_a_calm.wav",
+ "events": [
+  [
+   0.0,
+   "question"
+  ],
+  [
+   19.56,
+   "turn"
+  ],
+  [
+   24.35,
+   "number"
+  ],
+  [
+   42.2,
+   "turn"
+  ],
+  [
+   60.36,
+   "turn"
+  ],
+  [
+   87.32,
+   "turn"
+  ],
+  [
+   90.38,
+   "number"
+  ],
+  [
+   112.44,
+   "turn"
+  ],
+  [
+   139.48,
+   "turn"
+  ],
+  [
+   158.88,
+   "turn"
+  ],
+  [
+   179.8,
+   "turn"
+  ],
+  [
+   181.52,
+   "answer"
+  ],
+  [
+   186.35,
+   "number"
+  ],
+  [
+   197.76,
+   "turn"
+  ]
+ ],
+ "integrated_lufs": -14.25,
+ "true_peak": -1.1,
+ "vertical": false,
+ "total": 216.68
+}
