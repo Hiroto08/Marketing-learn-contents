@@ -44,6 +44,14 @@ python3 -c "import playwright" >/dev/null 2>&1 || {
   log "pip install playwright"
   python3 -m pip install --quiet "playwright==1.56.0"   # 同梱 chromium-1194 と合う版に固定。pip3 は別の python を指すことがある（2026-11）
 }
+# コンテナに入っている Node の playwright（同梱ブラウザと合う版）と、pip の版をそろえる。
+# 2026-12-14：pip は 1.66・ブラウザは 1.63 用で、録画（webm）が黙って作られず「No webm for slide 0」で止まった
+nodepw=$(node -e "console.log(require('playwright/package.json').version)" 2>/dev/null || true)
+pypw=$(python3 -c "import importlib.metadata as m;print(m.version('playwright'))" 2>/dev/null || true)
+if [ -n "$nodepw" ] && [ "$nodepw" != "$pypw" ]; then
+  log "pip install playwright==$nodepw (pip had $pypw; match the container's browser)"
+  python3 -m pip install --quiet "playwright==$nodepw" || true
+fi
 # 読み検査（check_readings.py）の形態素解析。辞書同梱・純 Python
 python3 -c "import janome" >/dev/null 2>&1 || { log "pip install janome"; python3 -m pip install --quiet janome; }
 python3 -c "import numpy" >/dev/null 2>&1 || { log "pip install numpy"; python3 -m pip install --quiet numpy; }
@@ -83,8 +91,12 @@ PY
     fi
     if [ -n "$hbase" ]; then
       mkdir -p "$PWB/chromium_headless_shell-$wver/chrome-headless-shell-linux64"
-      ln -sf "$hbase/chrome-linux/headless_shell" \
-        "$PWB/chromium_headless_shell-$wver/chrome-headless-shell-linux64/chrome-headless-shell"
+      # 手元の版の置き場所は2通り（旧：chrome-linux/headless_shell／新：chrome-headless-shell-linux64/chrome-headless-shell）
+      hbin="$hbase/chrome-headless-shell-linux64/chrome-headless-shell"
+      [ -x "$hbin" ] || hbin="$hbase/chrome-linux/headless_shell"
+      if [ "$hbase" != "$PWB/chromium_headless_shell-$wver" ]; then
+        ln -sf "$hbin" "$PWB/chromium_headless_shell-$wver/chrome-headless-shell-linux64/chrome-headless-shell"
+      fi
     fi
   else
     log "WARN: could not resolve chromium revision; trying 'playwright install'"
