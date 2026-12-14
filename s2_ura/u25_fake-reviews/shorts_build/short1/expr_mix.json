@@ -1,0 +1,21 @@
+{
+ "bgm": "bgm_b_curious.wav",
+ "events": [
+  [
+   0.0,
+   "question"
+  ],
+  [
+   8.56,
+   "number"
+  ],
+  [
+   19.24,
+   "answer"
+  ]
+ ],
+ "integrated_lufs": -14.15,
+ "true_peak": -1.5,
+ "vertical": true,
+ "total": 25.38
+}

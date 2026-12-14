@@ -1,0 +1,43 @@
+{
+ "_note": "映像意図。plan_visuals.py の下書き → TODO を埋める → check_visual_plan.py を通す。数字・文字は台本にあるものだけ。",
+ "version": "v1",
+ "kind": "short",
+ "answer": "星の数より、誰が書いたか",
+ "slides": {
+  "s1": {
+   "type": "dot_grid",
+   "n": 5,
+   "strike": false,
+   "intent": "図解：星5を5つの点で見せ、星の数に目を向けさせる（写真はサプリ売り場の値札が写り、台本に無い数字が出るので使わない）"
+  },
+  "s2": {
+   "type": "timeline",
+   "year": "2026",
+   "intent": "図解：命令が確定した年を年表で示す",
+   "sync": "s2-t1"
+  },
+  "s3": {
+   "type": "compare_bars",
+   "a": 400,
+   "b": 75,
+   "a_text": "400万ドル",
+   "b_text": "75万ドル",
+   "a_label": "命令額",
+   "b_label": "払うのは",
+   "intent": "図解：命令額と実際に払う額の差を横棒で比べる",
+   "sync": "s3-t1"
+  },
+  "s4": {
+   "type": "question",
+   "intent": "図解：問いのスライド。疑問符を描く",
+   "sync": "s4-t1"
+  },
+  "s5": {
+   "type": "dot_grid",
+   "n": 5,
+   "strike": false,
+   "intent": "答え。冒頭と同じ5つの点に戻して、くり返しの継ぎ目をつなぐ",
+   "reset": true
+  }
+ }
+}
