@@ -1,0 +1,136 @@
+{
+ "video": "c03_kirin-good-ale_final.mp4",
+ "measure": {
+  "vertical": false,
+  "dur": 216.7,
+  "seam_diff": null,
+  "I": -14.2,
+  "LRA": 3.1,
+  "TP": -1.6,
+  "head_0_3": -11.5,
+  "voice_minus_gap": 15.2,
+  "clarity_3_6k": -12.4,
+  "head_0_5": -13.199999809265137,
+  "tail_0_5": -47.0,
+  "first_motion": 0.25,
+  "longest_still": 15.0
+ },
+ "mix": {
+  "bgm": "bgm_a_calm.wav",
+  "events": [
+   [
+    0.0,
+    "question"
+   ],
+   [
+    19.56,
+    "turn"
+   ],
+   [
+    34.96,
+    "number"
+   ],
+   [
+    42.2,
+    "turn"
+   ],
+   [
+    60.36,
+    "turn"
+   ],
+   [
+    87.32,
+    "turn"
+   ],
+   [
+    90.38,
+    "number"
+   ],
+   [
+    112.44,
+    "turn"
+   ],
+   [
+    139.48,
+    "turn"
+   ],
+   [
+    158.88,
+    "turn"
+   ],
+   [
+    179.8,
+    "turn"
+   ],
+   [
+    181.52,
+    "answer"
+   ],
+   [
+    186.35,
+    "number"
+   ],
+   [
+    197.76,
+    "turn"
+   ]
+  ],
+  "integrated_lufs": -14.25,
+  "true_peak": -1.6,
+  "vertical": false,
+  "total": 216.68
+ },
+ "result": [
+  {
+   "code": "S1",
+   "ok": true,
+   "text": "統合ラウドネス -14.2 LUFS（基準 −14.0±0.5）"
+  },
+  {
+   "code": "S2",
+   "ok": true,
+   "text": "トゥルーピーク -1.6 dBTP（基準 −1.0 以下）"
+  },
+  {
+   "code": "S3",
+   "ok": true,
+   "text": "冒頭0.3秒の音量 -11.5 dB（基準 −30 以上）"
+  },
+  {
+   "code": "S4",
+   "ok": true,
+   "text": "声のある所−間 15.2 dB（基準 10〜20）"
+  },
+  {
+   "code": "S5",
+   "ok": true,
+   "text": "3〜6kHz の比率 -12.4 dB（基準 −14 以上）"
+  },
+  {
+   "code": "S6",
+   "ok": true,
+   "text": "効果音 14個（上限 21）・最小間隔 1.7秒（基準 1.5 以上）・0.0秒に問いの音"
+  },
+  {
+   "code": "M1",
+   "ok": true,
+   "text": "最初の動き 0.25秒（基準 2.0 以内）"
+  },
+  {
+   "code": "M2",
+   "ok": false,
+   "text": "動きの無い時間の最長 15.0秒（基準 12 以内）"
+  },
+  {
+   "code": "D1",
+   "ok": true,
+   "text": "文字の最小 42.2px（s1「売れる仕組みの裏側」。基準 42 以上）"
+  },
+  {
+   "code": "D2",
+   "ok": true,
+   "text": "数字が本文の1.3倍以上：数字のある 3枚のうち不合格 0枚 "
+  }
+ ],
+ "pass": false
+}
