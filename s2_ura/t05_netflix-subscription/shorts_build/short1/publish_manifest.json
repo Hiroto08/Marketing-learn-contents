@@ -1,16 +1,16 @@
 {
   "t05_netflix-subscription_short1_final.mp4": {
-    "videoId": "y0ksOkay-9g",
-    "sha256": "f6c0ecb2fa6f013686e68aff1ee2ceff3b52eba592b0c08d22eac579c4d08a42",
+    "videoId": "6RsrBm_kKek",
+    "sha256": "8d1eca5c75004757afe278108b16e9df45e7324b3ee956894edb75cd6641c73b",
     "privacy": "private",
     "publishAt": null,
     "thumbSha256": null,
-    "supersededVideoId": null,
-    "uploadedAt": "2026-12-15T00:48:36Z",
-    "driveFileId": "1CM58ntljAYFRXlstEzLfnXMZEpJZADhi",
-    "driveSha256": "f6c0ecb2fa6f013686e68aff1ee2ceff3b52eba592b0c08d22eac579c4d08a42",
-    "driveRev": 1,
-    "driveName": "t05_月100円の値上げで、なぜみんな解約し始めたのか【Netflix値上げ・サブスク】.mp4",
-    "driveForVideoId": "y0ksOkay-9g"
+    "supersededVideoId": "yhaGArUvSDQ",
+    "uploadedAt": "2026-12-15T00:58:28Z",
+    "driveRev": 3,
+    "driveFileId": "141B6xMxR1khR2k-UCLXFEDKjvGrrNecR",
+    "driveSha256": "8d1eca5c75004757afe278108b16e9df45e7324b3ee956894edb75cd6641c73b",
+    "driveName": "t05_月100円の値上げで、なぜみんな解約し始めたのか【Netflix値上げ・サブスク】_r3.mp4",
+    "driveForVideoId": "6RsrBm_kKek"
   }
 }

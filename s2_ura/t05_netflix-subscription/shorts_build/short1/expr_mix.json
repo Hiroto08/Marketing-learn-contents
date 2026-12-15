@@ -18,12 +18,12 @@
    "number"
   ],
   [
-   38.28,
+   37.72,
    "answer"
   ]
  ],
- "integrated_lufs": -14.21,
- "true_peak": -1.0,
+ "integrated_lufs": -14.22,
+ "true_peak": -1.1,
  "vertical": true,
- "total": 50.16
+ "total": 49.6
 }

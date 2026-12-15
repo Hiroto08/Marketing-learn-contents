@@ -2,18 +2,18 @@
  "video": "t05_netflix-subscription_short1_final.mp4",
  "measure": {
   "vertical": true,
-  "dur": 50.18,
+  "dur": 49.62,
   "seam_diff": 5.7,
-  "I": -14.1,
+  "I": -14.2,
   "LRA": 2.7,
-  "TP": -1.0,
-  "head_0_3": -10.399999618530273,
-  "voice_minus_gap": 14.5,
-  "clarity_3_6k": -12.8,
+  "TP": -1.1,
+  "head_0_3": -10.5,
+  "voice_minus_gap": 14.8,
+  "clarity_3_6k": -12.7,
   "head_0_5": -11.0,
-  "tail_0_5": -24.299999237060547,
+  "tail_0_5": -24.200000762939453,
   "first_motion": 0.25,
-  "longest_still": 3.0
+  "longest_still": 2.75
  },
  "mix": {
   "bgm": "bgm_c_steady.wav",
@@ -35,40 +35,40 @@
     "number"
    ],
    [
-    38.28,
+    37.72,
     "answer"
    ]
   ],
-  "integrated_lufs": -14.21,
-  "true_peak": -1.0,
+  "integrated_lufs": -14.22,
+  "true_peak": -1.1,
   "vertical": true,
-  "total": 50.16
+  "total": 49.6
  },
  "result": [
   {
    "code": "S1",
    "ok": true,
-   "text": "統合ラウドネス -14.1 LUFS（基準 −14.0±0.5）"
+   "text": "統合ラウドネス -14.2 LUFS（基準 −14.0±0.5）"
   },
   {
    "code": "S2",
    "ok": true,
-   "text": "トゥルーピーク -1.0 dBTP（基準 −1.0 以下）"
+   "text": "トゥルーピーク -1.1 dBTP（基準 −1.0 以下）"
   },
   {
    "code": "S3",
    "ok": true,
-   "text": "冒頭0.3秒の音量 -10.4 dB（基準 −30 以上）"
+   "text": "冒頭0.3秒の音量 -10.5 dB（基準 −30 以上）"
   },
   {
    "code": "S4",
    "ok": true,
-   "text": "声のある所−間 14.5 dB（基準 10〜20）"
+   "text": "声のある所−間 14.8 dB（基準 10〜20）"
   },
   {
    "code": "S5",
    "ok": true,
-   "text": "3〜6kHz の比率 -12.8 dB（基準 −14 以上）"
+   "text": "3〜6kHz の比率 -12.7 dB（基準 −14 以上）"
   },
   {
    "code": "S6",
@@ -78,7 +78,7 @@
   {
    "code": "S7",
    "ok": true,
-   "text": "つなぎ目：末尾0.5秒 -24.3 dB（基準 −35 以上＝無音の谷を作らない）"
+   "text": "つなぎ目：末尾0.5秒 -24.2 dB（基準 −35 以上＝無音の谷を作らない）"
   },
   {
    "code": "M1",
@@ -88,7 +88,7 @@
   {
    "code": "M2",
    "ok": true,
-   "text": "動きの無い時間の最長 3.0秒（基準 3 以内）"
+   "text": "動きの無い時間の最長 2.75秒（基準 3 以内）"
   },
   {
    "code": "V4",
