@@ -102,10 +102,10 @@
     {
      "id": "s5-t2",
      "cls": "k-line",
-     "html": "ところが、<br>使っていないのに<br>払い続けた額は、<br>平均で<br>月およそ<span class=\"hi\">3600円</span>と<br>いう調査もあります",
+     "html": "ところが、<br>使っていないのに<br>払い続けた額は、<br>平均で<br>月およそ<span class=\"hi\">3600円</span><br>という調査もあります",
      "anim": "rv-left",
      "t": 1.0,
-     "style": "font-size:88px;margin:.25em 0"
+     "style": "font-size:80px;margin:.25em 0"
     },
     {
      "id": "s5-src",

@@ -1,0 +1,115 @@
+{
+ "video": "t05_netflix-subscription_short1_final.mp4",
+ "measure": {
+  "vertical": true,
+  "dur": 50.18,
+  "seam_diff": 5.7,
+  "I": -14.1,
+  "LRA": 2.7,
+  "TP": -1.0,
+  "head_0_3": -10.399999618530273,
+  "voice_minus_gap": 14.5,
+  "clarity_3_6k": -12.8,
+  "head_0_5": -11.0,
+  "tail_0_5": -24.299999237060547,
+  "first_motion": 0.25,
+  "longest_still": 3.0
+ },
+ "mix": {
+  "bgm": "bgm_c_steady.wav",
+  "events": [
+   [
+    0.0,
+    "question"
+   ],
+   [
+    9.12,
+    "number"
+   ],
+   [
+    16.64,
+    "number"
+   ],
+   [
+    22.08,
+    "number"
+   ],
+   [
+    38.28,
+    "answer"
+   ]
+  ],
+  "integrated_lufs": -14.21,
+  "true_peak": -1.0,
+  "vertical": true,
+  "total": 50.16
+ },
+ "result": [
+  {
+   "code": "S1",
+   "ok": true,
+   "text": "統合ラウドネス -14.1 LUFS（基準 −14.0±0.5）"
+  },
+  {
+   "code": "S2",
+   "ok": true,
+   "text": "トゥルーピーク -1.0 dBTP（基準 −1.0 以下）"
+  },
+  {
+   "code": "S3",
+   "ok": true,
+   "text": "冒頭0.3秒の音量 -10.4 dB（基準 −30 以上）"
+  },
+  {
+   "code": "S4",
+   "ok": true,
+   "text": "声のある所−間 14.5 dB（基準 10〜20）"
+  },
+  {
+   "code": "S5",
+   "ok": true,
+   "text": "3〜6kHz の比率 -12.8 dB（基準 −14 以上）"
+  },
+  {
+   "code": "S6",
+   "ok": true,
+   "text": "効果音 5個（上限 5）・最小間隔 5.4秒（基準 1.5 以上）・0.0秒に問いの音"
+  },
+  {
+   "code": "S7",
+   "ok": true,
+   "text": "つなぎ目：末尾0.5秒 -24.3 dB（基準 −35 以上＝無音の谷を作らない）"
+  },
+  {
+   "code": "M1",
+   "ok": true,
+   "text": "最初の動き 0.25秒（基準 2.0 以内）"
+  },
+  {
+   "code": "M2",
+   "ok": true,
+   "text": "動きの無い時間の最長 3.0秒（基準 3 以内）"
+  },
+  {
+   "code": "V4",
+   "ok": true,
+   "text": "ループの継ぎ目の絵：最初と最後のコマの差 5.7（基準 6.0 以下＝同じ絵で終わる）"
+  },
+  {
+   "code": "D1",
+   "ok": true,
+   "text": "文字の最小 48.0px（s1「売れる仕組みの裏側」。基準 48 以上）"
+  },
+  {
+   "code": "D3",
+   "ok": true,
+   "text": "テロップが <br> の位置以外で折り返さない：なし"
+  },
+  {
+   "code": "D2",
+   "ok": true,
+   "text": "数字が本文の1.3倍以上：数字のある 5枚のうち不合格 0枚 "
+  }
+ ],
+ "pass": true
+}
