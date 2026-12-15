@@ -100,8 +100,15 @@ def measure(mp4):
         def one(args):
             raw = subprocess.run(['ffmpeg', '-v', 'error', *args, '-i', mp4, '-frames:v', '1', '-vf', 'scale=180:320',
                                   '-pix_fmt', 'gray', '-f', 'rawvideo', '-'], capture_output=True).stdout
-            return np.frombuffer(raw, dtype=np.uint8).reshape(320, 180).astype(np.int16)[48:126]
-        seam = float(np.abs(one(['-ss', '0.05']) - one(['-sseof', '-0.08'])).mean())
+            return np.frombuffer(raw, dtype=np.uint8).reshape(320, 180).astype(np.int16)[48:126] if raw else None
+        # 最後のコマ：音が映像より少し長いと、-0.08 秒が映像の終わりより後になり、コマが取れない。
+        # そのときは少しずつ前に戻して取り直す（測る場所の不具合の修正。基準の数値は変えない）
+        last = None
+        for off in ('-0.08', '-0.16', '-0.3'):
+            last = one(['-sseof', off])
+            if last is not None:
+                break
+        seam = float(np.abs(one(['-ss', '0.05']) - last).mean())
     return {'vertical': vertical, 'dur': round(len(x) / SR, 2), 'seam_diff': None if seam is None else round(seam, 1),
             'I': I, 'LRA': LRA, 'TP': TP, 'head_0_3': round(head3, 1), 'voice_minus_gap': round(gap, 1),
             'clarity_3_6k': round(clarity, 1), 'head_0_5': round(head5, 1), 'tail_0_5': round(tail5, 1),

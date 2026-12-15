@@ -38,7 +38,7 @@ def series_of(path):
     for x in parts:
         m = re.match(r'^([uct])(\d+)_', x) or re.match(r'^(ep)(\d+)_', x)
         if m:
-            no = {'u': f'#{m.group(2)}', 'c': f'CASE FILE #{m.group(2)}', 'ep': f'第{int(m.group(2))}回'}[m.group(1)]
+            no = {'u': f'#{m.group(2)}', 't': f'トレンド速報 #{m.group(2)}', 'c': f'CASE FILE #{m.group(2)}', 'ep': f'第{int(m.group(2))}回'}[m.group(1)]
     return s['name'], s['color'], no
 
 

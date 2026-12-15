@@ -1,0 +1,65 @@
+{
+ "_note": "映像意図。plan_visuals.py の下書き → TODO を埋める → check_visual_plan.py を通す。数字・文字は台本にあるものだけ。",
+ "version": "v1",
+ "kind": "short",
+ "answer": "値上げのお知らせは、全部のサブスクを見直すきっかけになります",
+ "slides": {
+  "s1": {
+   "type": "tag_strike",
+   "intent": "図解：値札の古い値段に線を引き、値上げを一目で見せる（Netflix の看板の写真は、Commons では抗議活動の人の顔が大きく写るものしか無いので使わない）"
+  },
+  "s2": {
+   "type": "quote",
+   "intent": "SNS の声（解約した、という投稿）を引用の形で示す",
+   "sync": "s2-t1"
+  },
+  "s3": {
+   "type": "compare_bars",
+   "a": 890,
+   "b": 990,
+   "a_text": "890円",
+   "b_text": "990円",
+   "a_label": "これまで",
+   "b_label": "これからは",
+   "intent": "図解：値上げ前後の月額を横棒で比べる（差は小さく見える）",
+   "sync": "s3-t1"
+  },
+  "s4": {
+   "type": "compare_bars",
+   "a": 100,
+   "b": 1200,
+   "a_text": "100円",
+   "b_text": "1200円",
+   "a_label": "月",
+   "b_label": "1年",
+   "intent": "図解：月100円を1年に直すと12倍になることを横棒で見せる",
+   "sync": "s4-t2"
+  },
+  "s5": {
+   "type": "compare_bars",
+   "a": 100,
+   "b": 3600,
+   "a_text": "100円",
+   "b_text": "3600円",
+   "a_label": "値上げ",
+   "b_label": "払い続けた額",
+   "intent": "図解：値上げ幅より、使っていないサブスクに払い続ける額のほうがずっと大きいことを比べる",
+   "sync": "s5-t2"
+  },
+  "s6": {
+   "type": "question",
+   "intent": "図解：問いのスライド。疑問符を描く",
+   "sync": "s6-t1"
+  },
+  "s7": {
+   "type": "check",
+   "intent": "答えの一言（値上げの知らせが見直しのきっかけ）にチェックを付ける",
+   "sync": "s7-t1"
+  },
+  "s8": {
+   "type": "tag_strike",
+   "reset": true,
+   "intent": "答え。冒頭と同じ値札の図に戻して、くり返しの継ぎ目をつなぐ"
+  }
+ }
+}

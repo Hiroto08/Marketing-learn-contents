@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<title>月100円の値上げで、なぜみんな解約し始めたのか【Netflix値上げ・サブスク】</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@500;900&display=swap" rel="stylesheet">
+<style>
+/* ══════════════════════════════════════════════════════════════
+   ENGINE（big style の 02_intermediate/ep08 等から不変のまま移植。
+   触らない：keyframes / rv-* / .se の初期非表示契約は本編と共通）
+═══════════════════════════════════════════════════════════════ */
+@keyframes fadeIn  { from{opacity:0}                           to{opacity:1} }
+@keyframes slideUp { from{opacity:0;transform:translateY(22px)} to{opacity:1;transform:none} }
+@keyframes slideL  { from{opacity:0;transform:translateX(28px)}  to{opacity:1;transform:none} }
+@keyframes slideR  { from{opacity:0;transform:translateX(-28px)} to{opacity:1;transform:none} }
+@keyframes scaleIn { from{opacity:0;transform:scale(.9)}        to{opacity:1;transform:scale(1)} }
+@keyframes popIn   { from{opacity:0;transform:scale(.8)}        to{opacity:1;transform:scale(1)} }
+.rv-fade  { animation:fadeIn  .6s ease                        forwards }
+.rv-up    { animation:slideUp .55s cubic-bezier(.4,0,.2,1)    forwards }
+.rv-left  { animation:slideL  .55s cubic-bezier(.4,0,.2,1)    forwards }
+.rv-right { animation:slideR  .55s cubic-bezier(.4,0,.2,1)    forwards }
+.rv-scale { animation:scaleIn .65s cubic-bezier(.34,1.56,.64,1) forwards }
+.rv-pop   { animation:popIn   .5s  cubic-bezier(.34,1.56,.64,1) forwards }
+.se { opacity:0; }
+/* make_video.py の record() が element.style.opacity/transform/classList を
+   直接JSで叩く。この HTML 側は「初期状態が不可視」でありさえすればよい
+   （page.evaluate 内蔵のtickループが再生を担当。テンプレ側に別途JSは書かない）。*/
+
+/* ══════════════════════════════════════════════════════════════
+   STAGE（縦型 1080x1920・Shorts専用の新規レイアウト。ここだけ差し替え対象）
+═══════════════════════════════════════════════════════════════ */
+:root{
+  --accent:#E11D48;    /* yt-shorts-designer が本編の --accent と揃える */
+  --glow-acc:rgba(225,29,72,.25);
+  --key:#FFD54F;       /* 全話共通キーイエロー（design v2.1と同じ運用） */
+  --bg:#0B1220; --ink:#EEEEF8; --muted:#B8BEDD;
+  /* セーフエリア（縦型9:16・1080x1920基準。shorts-production.md §3 準拠） */
+  --safe-top:192px; --safe-bottom:400px; --safe-x:48px;
+}
+*{box-sizing:border-box;}
+html,body{margin:0;padding:0;background:var(--bg);width:1080px;height:1920px;overflow:hidden;
+  font-family:'Noto Sans JP','Noto Sans CJK JP','Hiragino Kaku Gothic ProN',sans-serif;color:var(--ink);}
+#stage-wrap{position:relative;width:1080px;height:1920px;}
+.slide{position:absolute;inset:0;display:none;flex-direction:column;
+  align-items:center;justify-content:center;
+  padding:var(--safe-top) var(--safe-x) var(--safe-bottom) var(--safe-x);}
+.slide.active{display:flex;}
+.card{width:100%;max-width:880px;margin:0 auto;text-align:center;}
+/* max-width 880px＝右レール（いいね/共有ボタン、実質右120px）と一覧面クロップを
+   両方かわす中央カラム（shorts-production.md §3） */
+.k-num{font-weight:900;font-size:220px;line-height:1;color:var(--accent);
+  text-shadow:0 0 40px var(--glow-acc);}
+.k-line{font-weight:900;font-size:88px;line-height:1.25;color:#fff;}
+.k-line .hi{color:var(--key);}           /* 結論語＝キーイエロー（design v2.1と同じ役割分離） */
+.k-sub{font-weight:500;font-size:48px;line-height:1.4;color:var(--muted);margin-top:24px;}
+.k-tag{display:inline-block;font-weight:900;font-size:40px;padding:.4em 1em;
+  border-radius:999px;border:3px solid var(--accent);color:var(--accent);margin:.2em;}
+/* テロップ帯：下部セーフエリアの直上に固定表示（--safe-bottom自体がボーダーなので
+   ここから加算し、外側にはみ出させない。verify_shorts.py §8 のセーフエリア検査対象） */
+.caption-zone{position:absolute;left:var(--safe-x);right:var(--safe-x);
+  bottom:calc(var(--safe-bottom) + 40px);
+  display:flex;align-items:flex-end;justify-content:center;min-height:160px;}
+.caption{font-weight:900;font-size:52px;line-height:1.35;text-align:center;color:#fff;
+  text-shadow:0 0 14px rgba(0,0,0,.85),0 0 4px rgba(0,0,0,.95);max-width:100%;}
+.caption .hi{color:var(--key);}
+.cta-line{font-weight:900;font-size:60px;color:var(--key);margin-top:.6em;}
+/* ══ 録画用ハートビート（触らない） ══
+   Chromiumのscreencastはdamage-based（画面に変化がある間だけフレームを送出）。
+   本編は背景装飾（浮遊ドット等）が常時ごく僅かに動くためフレームが途切れないが、
+   このテンプレートは静的背景なので、画面が完全静止するスライド（特にS1相当）で
+   1フレームも送出されずvideoトラックが空になる実害が確認された（tpadは最後の
+   フレームを複製する仕組みなので、フレームが0枚だと救えない）。
+   人の目に映らない極小の明滅を常時走らせ、damage detectionを継続的に発火させる。 */
+@keyframes __hb { 0%,100%{opacity:.008} 50%{opacity:.016} }
+#__heartbeat{position:fixed;top:0;left:0;width:2px;height:2px;background:#fff;
+  animation:__hb 2.4s linear infinite;pointer-events:none;z-index:9999;}
+</style>
+</head>
+<body>
+<div id="__heartbeat"></div>
+<div id="stage-wrap">
+<!-- ══ SHORTS_STAGE_START ══ --><!-- telop-sync -->
+<section class="slide" id="s1">
+  <div class="card">
+    <div class="se k-tag" id="s1-tag" style="font-size:48px">売れる仕組みの裏側 トレンド速報</div>
+    <div class="se k-line" id="s1-t1" style="font-size:88px;margin:.25em 0">Netflixの<br>月<span class="hi">100円</span>の値上げが、<br>今の会員にも<br>届き始めました</div>
+  </div>
+</section>
+<section class="slide" id="s2">
+  <div class="card">
+    <div class="se k-line" id="s2-t1" style="font-size:88px;margin:.25em 0">でもSNSで<br>目立つのは、<br>別のサブスクを<br>解約した、<br>という声です</div>
+  </div>
+</section>
+<section class="slide" id="s3">
+  <div class="card">
+    <div class="se k-line" id="s3-t1" style="font-size:80px;margin:.25em 0">広告つきのプランは、<br>これまで<span class="hi">890円</span>、<br>これからは<span class="hi">990円</span></div>
+    <div class="se k-line" id="s3-t2" style="font-size:88px;margin:.25em 0">月<span class="hi">100円</span>の<br>値上げです</div>
+    <div class="se k-sub k-note" id="s3-src" style="font-size:30px;opacity:.75;margin-top:.6em">出典：報道各社（税込・広告つきスタンダード）</div>
+  </div>
+</section>
+<section class="slide" id="s4">
+  <div class="card">
+    <div class="se k-line" id="s4-t1" style="font-size:88px;margin:.25em 0">月<span class="hi">100円</span>は<br>小さく見えます</div>
+    <div class="se k-line" id="s4-t2" style="font-size:88px;margin:.25em 0">でも<span class="hi">1年</span>にすると、<br><span class="hi">1200円</span>です</div>
+  </div>
+</section>
+<section class="slide" id="s5">
+  <div class="card">
+    <div class="se k-line" id="s5-t1" style="font-size:88px;margin:.25em 0">値上げは<span class="hi">100円</span></div>
+    <div class="se k-line" id="s5-t2" style="font-size:88px;margin:.25em 0">ところが、<br>使っていないのに<br>払い続けた額は、<br>平均で<br>月およそ<span class="hi">3600円</span>と<br>いう調査もあります</div>
+    <div class="se k-sub k-note" id="s5-src" style="font-size:30px;opacity:.75;margin-top:.6em">出典：民間のネット調査（2026年4月）</div>
+  </div>
+</section>
+<section class="slide" id="s6">
+  <div class="card">
+    <div class="se k-line" id="s6-t1" style="font-size:80px;margin:.25em 0">なぜ、気づかないのか</div>
+    <div class="se k-line" id="s6-t2" style="font-size:80px;margin:.25em 0">入るのは簡単で、<br>やめるのは<br>手間がかかるからです</div>
+    <div class="se k-line" id="s6-t3" style="font-size:88px;margin:.25em 0">アプリを消しても、<br>解約にはなりません</div>
+  </div>
+</section>
+<section class="slide" id="s7">
+  <div class="card">
+    <div class="se k-line" id="s7-t1" style="font-size:80px;margin:.25em 0">値上げのお知らせは、<br>全部のサブスクを<br>見直すきっかけに<br>なります</div>
+  </div>
+</section>
+<section class="slide" id="s8">
+  <div class="card">
+    <div class="se k-line" id="s8-t1" style="font-size:88px;margin:.25em 0">値上げの<span class="hi">100円</span>が、<br>見直しのスイッチに</div>
+    <div class="se k-line" id="s8-t2" style="font-size:88px;margin:.25em 0">あなたのサブスク</div>
+    <div class="se k-line" id="s8-t3" style="font-size:88px;margin:.25em 0">全部で、<br>月いくらか<br>言えますか？</div>
+  </div>
+</section>
+<!-- ══ SHORTS_STAGE_END ══ -->
+</div>
+<script>
+/* make_video.py 互換の最小データ契約（本編と同一形式）。
+   yt-shorts-designer が SLIDES_META / STEPS / NARRATIONS / TOTAL_SECS を実データに差し替える。
+   再生ロジック自体は make_video.py の record() 内 page.evaluate が担うため、ここには書かない。 */
+const SLIDES_META = [
+  {id:'s1', start:0.0, end:6.1},
+  {id:'s2', start:6.1, end:11.8},
+  {id:'s3', start:11.8, end:19.1},
+  {id:'s4', start:19.1, end:24.8},
+  {id:'s5', start:24.8, end:34.0},
+  {id:'s6', start:34.0, end:43.3},
+  {id:'s7', start:43.3, end:49.0},
+  {id:'s8', start:49.0, end:56.8},
+];
+const STEPS = [
+  {si:0, t:0.0, ids:['s1-tag'], anim:'rv-fade'},
+  {si:0, t:0.0, ids:['s1-t1'], anim:'rv-up'},
+  {si:1, t:6.1, ids:['s2-t1'], anim:'rv-left'},
+  {si:2, t:11.8, ids:['s3-t1'], anim:'rv-scale'},
+  {si:2, t:11.8, ids:['s3-src'], anim:'rv-fade'},
+  {si:2, t:12.8, ids:['s3-t2'], anim:'rv-pop'},
+  {si:3, t:19.1, ids:['s4-t1'], anim:'rv-pop'},
+  {si:3, t:20.1, ids:['s4-t2'], anim:'rv-up'},
+  {si:4, t:24.8, ids:['s5-t1'], anim:'rv-up'},
+  {si:4, t:24.8, ids:['s5-src'], anim:'rv-fade'},
+  {si:4, t:25.8, ids:['s5-t2'], anim:'rv-left'},
+  {si:5, t:34.0, ids:['s6-t1'], anim:'rv-left'},
+  {si:5, t:35.0, ids:['s6-t2'], anim:'rv-scale'},
+  {si:5, t:36.0, ids:['s6-t3'], anim:'rv-pop'},
+  {si:6, t:43.3, ids:['s7-t1'], anim:'rv-scale'},
+  {si:7, t:49.0, ids:['s8-t1'], anim:'rv-pop'},
+  {si:7, t:50.0, ids:['s8-t2'], anim:'rv-up'},
+  {si:7, t:51.0, ids:['s8-t3'], anim:'rv-left'},
+];
+const NARRATIONS = [
+  `Netflixの月100円の値上げが、今の会員にも届き始めました。`,
+  `でもSNSで目立つのは、別のサブスクを解約した、という声です。`,
+  `広告つきのプランは、これまで890円、これからは990円。月100円の値上げです。`,
+  `月100円は小さく見えます。でも1年にすると、1200円です。`,
+  `値上げは100円。ところが、使っていないのに払い続けた額は、平均で月およそ3600円という調査もあります。`,
+  `なぜ、気づかないのか。入るのは簡単で、やめるのは手間がかかるからです。アプリを消しても、解約にはなりません。`,
+  `値上げのお知らせは、全部のサブスクを見直すきっかけになります。`,
+  `値上げの100円が、見直しのスイッチに。あなたのサブスク。全部で、月いくらか言えますか？`,
+];
+const TOTAL_SECS = 56.8;
+</script>
+</body>
+</html>
