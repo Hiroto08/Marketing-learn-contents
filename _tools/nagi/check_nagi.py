@@ -13,6 +13,7 @@ N6 画像の役割が決まっている（証拠／図解／場面／中断）�
 N7 締め：最後のビートは問い（？で終わる）・予告の語が無い。承認済みの型で問いで終えない回は nagi.json に "closing_question": false と理由（WARN）
 N8 静止 3秒以上が無い（ビルド後。check_expr と同じ測り方）
 N9 ラウドネス −14±1 LUFS（ビルド後）
+N11 画像の切り替え：使う画像は3枚まで・切り替えは3回まで（社長フィードバック 2026-12-16「切り替えが多すぎる」。同じ画像が続く区間は1枚）
 N10 レイアウト（ブラウザで測る）：フック・画像・字幕が重ならない／フックは2行まで・字幕は2行まで／画面の外にはみ出さない
 """
 import argparse
@@ -105,8 +106,14 @@ def main():
         for ln in ls:
             put(norm(ln) in nn, "N4", f"s{i} 字幕「{ln}」が声に含まれる")
         put(b.get("role") in ("evidence", "diagram", "scene", "break"), "N6", f"s{i} 画像の役割 {b.get('role')}")
-        if i >= 3 and beats[i - 1]["role"] == beats[i - 2]["role"] == beats[i - 3]["role"]:
+        same = lambda a, b: a.get("image") and a.get("image") == b.get("image")
+        if (i >= 3 and beats[i - 1]["role"] == beats[i - 2]["role"] == beats[i - 3]["role"]
+                and not (same(beats[i - 1], beats[i - 2]) or same(beats[i - 2], beats[i - 3]))):
             put(False, "N6", f"s{i - 2}〜s{i} 同じ役割が3つ続く（{b['role']}）", warn=True)
+    imgs = [b.get("image") or f"(仮{j})" for j, b in enumerate(beats)]
+    switches = sum(1 for a, b in zip(imgs, imgs[1:]) if a != b)
+    put(len(set(imgs)) <= 3, "N11", f"使う画像 {len(set(imgs))}枚（3枚まで）")
+    put(switches <= 3, "N11", f"画像の切り替え {switches}回（3回まで）")
     last = beats[-1]["narration"].strip()
     if spec.get("closing_question", True):
         put(last.endswith("？") or last.endswith("?"), "N7", f"締めが問い：「{last[-16:]}」")

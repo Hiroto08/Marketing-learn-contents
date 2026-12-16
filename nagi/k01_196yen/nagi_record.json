@@ -43,7 +43,7 @@
   {
    "status": "PASS",
    "code": "N6",
-   "msg": "s2 画像の役割 scene"
+   "msg": "s2 画像の役割 evidence"
   },
   {
    "status": "PASS",
@@ -63,7 +63,7 @@
   {
    "status": "PASS",
    "code": "N6",
-   "msg": "s3 画像の役割 diagram"
+   "msg": "s3 画像の役割 scene"
   },
   {
    "status": "PASS",
@@ -83,7 +83,7 @@
   {
    "status": "PASS",
    "code": "N6",
-   "msg": "s4 画像の役割 evidence"
+   "msg": "s4 画像の役割 scene"
   },
   {
    "status": "PASS",
@@ -143,7 +143,17 @@
   {
    "status": "PASS",
    "code": "N6",
-   "msg": "s7 画像の役割 diagram"
+   "msg": "s7 画像の役割 scene"
+  },
+  {
+   "status": "PASS",
+   "code": "N11",
+   "msg": "使う画像 3枚（3枚まで）"
+  },
+  {
+   "status": "PASS",
+   "code": "N11",
+   "msg": "画像の切り替え 2回（3回まで）"
   },
   {
    "status": "WARN",
@@ -303,7 +313,7 @@
   {
    "status": "PASS",
    "code": "N8",
-   "msg": "静止の最長 0.75秒（3秒未満）"
+   "msg": "静止の最長 0.25秒（3秒未満）"
   },
   {
    "status": "PASS",
