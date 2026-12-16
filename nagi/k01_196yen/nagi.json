@@ -1,6 +1,6 @@
 {
  "title": "収益196円からの実験（看板回）",
- "_note": "社長承認済みの看板回サンプル（チャツネ 2026-12-16）。声は voice/b01.wav〜b07.wav が届くまで VOICEVOX の仮。画像は役割の仮カード。（間）は声のファイル側で入れる。",
+ "_note": "社長承認済みの看板回。声はチャツネが案Aで仕上げた voice/b01〜b07.wav をそのまま使う（2026-12-16 受領）。画像はチャツネ提供の assets/（なぎの生成画像4枚）。ため息・「ふぅ」は入れない（間は声のファイル内の無音）。",
  "hook": "収益196円からの実験",
  "voice": {
   "speaker": 8,
@@ -13,45 +13,43 @@
    "narration": "アプリ4本、収益196円。",
    "caption": "収益196円",
    "role": "evidence",
-   "label": "収益画面のスクショ（4本・196円）",
-   "min_sec": 0
+   "image": "assets/nagi_numbers.jpg"
   },
   {
    "narration": "缶コーヒー1本分。",
    "caption": "缶コーヒー",
-   "role": "diagram",
-   "label": "196円＝缶コーヒー1本"
+   "role": "scene",
+   "image": "assets/nagi_cafe.jpg"
   },
   {
    "narration": "原因は、見つけてもらう努力不足。",
    "caption": "見つけてもらう努力",
    "role": "diagram",
-   "label": "作った → 見つけてもらえない"
+   "image": "assets/nagi_desk.jpg"
   },
   {
    "narration": "広告費0円のまま、毎日数字を出して伸ばします。",
    "caption": "広告費0円のまま",
-   "role": "diagram",
-   "label": "毎日の数字（実験ログ）"
+   "role": "evidence",
+   "image": "assets/nagi_numbers.jpg"
   },
   {
    "narration": "小さいけど、誰かが使ってくれた証拠。",
    "caption": "使ってくれた証拠",
    "role": "scene",
-   "label": "実験室デスクのなぎ"
+   "image": "assets/nagi_joy.jpg"
   },
   {
    "narration": "嬉しい。",
    "caption": "嬉しい",
    "role": "scene",
-   "label": "なぎの表情（泣きぼくろ）",
-   "min_sec": 1.5
+   "image": "assets/nagi_joy.jpg"
   },
   {
-   "narration": "まず1,000円。つぎ、いこ。",
+   "narration": "まず1,000円。次いこ。",
    "caption": "まず1,000円",
    "role": "diagram",
-   "label": "196円 → 1,000円 → サーバー代"
+   "image": "assets/nagi_desk.jpg"
   }
  ]
 }

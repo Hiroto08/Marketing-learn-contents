@@ -13,6 +13,7 @@ nagi.json（チャツネが渡す「台本＋素材＋演出指定」の1セッ�
      "caption": "同期字幕（声の要約。1行10〜13字・最大2行。改行は <br>）",
      "role": "evidence | diagram | scene | break", # 画像の役割：証拠／図解／場面／中断
      "image": "assets/xxx.png",                    # 省略可。無ければ役割の仮カードを出す
+     "focus": "50% 30%",                           # 省略可。写真のどこを見せるか（object-position）
      "label": "仮カードの説明（画像が届くまでの目印）"}
   ]
 }
@@ -53,7 +54,8 @@ def main(d):
         role = b["role"]
         assert role in ROLES, f"beat {i}: role は {list(ROLES)} のどれか（{role}）"
         if b.get("image"):
-            vis = f'<img src="{data_uri(os.path.join(d, b["image"]))}" alt="">'
+            pos = b.get("focus", "50% 30%")   # 写真のどこを見せるか（object-position。人物は顔が上寄りなので既定 50% 30%）
+            vis = f'<img src="{data_uri(os.path.join(d, b["image"]))}" style="object-position:{pos}" alt="">'
         else:
             vis = (f'<div class="ph"><div class="role">{ROLES[role]}（仮）</div>'
                    f'<div class="lab">{html.escape(b.get("label", ""))}</div></div>')

@@ -1,13 +1,13 @@
 {
  "source": "external-audio",
- "dir": "nagi/k01_196yen/.work/voice_tmp",
+ "dir": "nagi/k01_196yen/voice",
  "files": [
-  "ext:2fd7219163869708cb9cd39ff7a56a53",
-  "ext:2015fc3bc4b57c7291c706dc40ddac91",
-  "ext:09adf5d0a650f8f0de3bb57a81b0979b",
-  "ext:afb5f8e649a0c7d71f84f422670687be",
-  "ext:c2a0dbf01127dbd6f5cb5567f54db083",
-  "ext:543ca7567ee45a2409be3380f4938582",
-  "ext:21038ce5266898abea077d49178c1486"
+  "ext:7a5c351cba12364174cb1e52e33a3a1b",
+  "ext:7760bf9b01208fef64a5399c986750cd",
+  "ext:054fb18ca2114756fc8b599703daa4c4",
+  "ext:a090eab9e8c4b95732fbca46b8dd5af9",
+  "ext:73ef80bcadef0f61ffa62b11c58236a1",
+  "ext:d8653bdb08d134909f653568335d9d51",
+  "ext:e40a4cc48476602f876bca06951d2e5d"
  ]
 }

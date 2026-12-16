@@ -2,6 +2,7 @@
 # run_nagi.sh — なぎ（@nagi_lab_jp）の1本を「組み立て→検査→書き出し→検査」まで。アップロードはしない。
 #
 #   bash _tools/nagi/run_nagi.sh <dir>
+#   VER=v2 bash _tools/nagi/run_nagi.sh <dir>    # 出力を <名前>_final_v2.mp4 にする（前の版を上書きしない）
 #
 # 入力：<dir>/nagi.json（チャツネの1セットを写したもの。書き方は build_nagi.py の冒頭）
 #       <dir>/voice/b01.wav…（あれば。チャツネが仕上げたビートごとの声。無ければ VOICEVOX の仮の声）
@@ -41,6 +42,9 @@ python3 _tools/checks/check_facts.py "$D"
 
 SPK="$(python3 -c "import json,sys;print(json.load(open(sys.argv[1]))['voice']['speaker'])" "$D/nagi.json")"
 SPD="$(python3 -c "import json,sys;print(json.load(open(sys.argv[1]))['voice'].get('speed',1.15))" "$D/nagi.json")"
+NAME="$(basename "$D")"
+OUT="$D/${NAME}_final.mp4"
+[ -n "${VER:-}" ] && [ -f "$OUT" ] && mv "$OUT" "$D/.prev_final.mp4"   # 前の版を退避（最後に戻す）
 step "3/4 書き出し（1080x1920・声 ${VOICE_ARGS[1]:-VOICEVOX speaker=$SPK speed=$SPD}）"
 python3 _tools/video/make_video.py "$D/stage.html" \
   --out "$D" --speaker "$SPK" --speed "$SPD" \
@@ -49,7 +53,11 @@ python3 _tools/video/make_video.py "$D/stage.html" \
   --bgm _assets/audio/bgm_calm_loop.wav "${VOICE_ARGS[@]}"
 
 step "4/4 検査（ビルド後：尺・字幕の時間・静止・音量）"
-F="$(ls "$D"/*_final.mp4 | head -1)"
+F="$OUT"
+if [ -n "${VER:-}" ]; then
+  F="$D/${NAME}_final_${VER}.mp4"; mv "$OUT" "$F"
+  [ -f "$D/.prev_final.mp4" ] && mv "$D/.prev_final.mp4" "$OUT"
+fi
 python3 _tools/nagi/check_nagi.py "$D" --mp4 "$F"
 echo "完成：$F"
 echo "かかった時間：$(( ($(date +%s) - T0) / 60 ))分$(( ($(date +%s) - T0) % 60 ))秒（目標 30分以内）"

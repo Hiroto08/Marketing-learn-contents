@@ -22,3 +22,4 @@ _prototypes/story_test/
 nagi/**/*.mp4
 nagi/**/.work/
 nagi/**/*.wav
+!nagi/*/voice/*.wav
