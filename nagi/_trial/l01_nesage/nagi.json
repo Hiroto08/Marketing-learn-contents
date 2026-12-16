@@ -1,0 +1,14 @@
+{
+ "title": "値下げは間違い？（仮・道具の動作確認用）",
+ "_note": "仮台本。チャツネの1セットが届くまでの、道具の動作確認用。公開しない。声は案Aの具体値待ちの仮（春日部つむぎ）。画像は役割の仮カード。",
+ "hook": "値下げは間違い？",
+ "voice": {"speaker": 8, "speed": 1.2},
+ "beats": [
+  {"narration": "値下げしたのに、利益が減った。", "caption": "値下げしたのに", "role": "evidence", "label": "値下げ前後の利益のスクショ"},
+  {"narration": "原価率60%でも、行列の店がある。", "caption": "原価率60%でも行列", "role": "diagram", "label": "原価率30% と 60% の比較"},
+  {"narration": "1皿でなく、1日3回転で稼ぐ設計。", "caption": "1日3回転で稼ぐ", "role": "diagram", "label": "1皿の利益 → 1日の回転"},
+  {"narration": "…ふぅ。私も、まず値下げを考えた。", "caption": "私も、まず値下げ", "role": "scene", "label": "実験室デスクのなぎ"},
+  {"narration": "値段より、稼ぐ場所を変える。つぎ、いこ。", "caption": "稼ぐ場所を変える", "role": "diagram", "label": "値段 → 稼ぐ場所"},
+  {"narration": "あなたなら、どこで稼ぐ？", "caption": "どこで稼ぐ？", "role": "break", "label": "問いかけ"}
+ ]
+}

@@ -17,3 +17,8 @@ _prototypes/expr_v1/pipeline_test/
 **/stage_expr.html
 **/slide_expr.html
 _prototypes/story_test/
+
+# なぎ（@nagi_lab_jp）の書き出し・作業ファイル
+nagi/**/*.mp4
+nagi/**/.work/
+nagi/**/*.wav

@@ -1,0 +1,215 @@
+{
+ "checks": [
+  {
+   "status": "PASS",
+   "code": "N2",
+   "msg": "常駐フック「値下げは間違い？」7字（13字以内）"
+  },
+  {
+   "status": "PASS",
+   "code": "N3",
+   "msg": "s1 字幕 1行（最大2行）"
+  },
+  {
+   "status": "PASS",
+   "code": "N3",
+   "msg": "s1 字幕の行「値下げしたのに」7字（13字以内）"
+  },
+  {
+   "status": "PASS",
+   "code": "N4",
+   "msg": "s1 字幕「値下げしたのに」が声に含まれる"
+  },
+  {
+   "status": "PASS",
+   "code": "N6",
+   "msg": "s1 画像の役割 evidence"
+  },
+  {
+   "status": "PASS",
+   "code": "N3",
+   "msg": "s2 字幕 1行（最大2行）"
+  },
+  {
+   "status": "PASS",
+   "code": "N3",
+   "msg": "s2 字幕の行「原価率60%でも行列」10字（13字以内）"
+  },
+  {
+   "status": "PASS",
+   "code": "N4",
+   "msg": "s2 字幕「原価率60%でも行列」が声に含まれる"
+  },
+  {
+   "status": "PASS",
+   "code": "N6",
+   "msg": "s2 画像の役割 diagram"
+  },
+  {
+   "status": "PASS",
+   "code": "N3",
+   "msg": "s3 字幕 1行（最大2行）"
+  },
+  {
+   "status": "PASS",
+   "code": "N3",
+   "msg": "s3 字幕の行「1日3回転で稼ぐ」8字（13字以内）"
+  },
+  {
+   "status": "PASS",
+   "code": "N4",
+   "msg": "s3 字幕「1日3回転で稼ぐ」が声に含まれる"
+  },
+  {
+   "status": "PASS",
+   "code": "N6",
+   "msg": "s3 画像の役割 diagram"
+  },
+  {
+   "status": "PASS",
+   "code": "N3",
+   "msg": "s4 字幕 1行（最大2行）"
+  },
+  {
+   "status": "PASS",
+   "code": "N3",
+   "msg": "s4 字幕の行「私も、まず値下げ」7字（13字以内）"
+  },
+  {
+   "status": "PASS",
+   "code": "N4",
+   "msg": "s4 字幕「私も、まず値下げ」が声に含まれる"
+  },
+  {
+   "status": "PASS",
+   "code": "N6",
+   "msg": "s4 画像の役割 scene"
+  },
+  {
+   "status": "PASS",
+   "code": "N3",
+   "msg": "s5 字幕 1行（最大2行）"
+  },
+  {
+   "status": "PASS",
+   "code": "N3",
+   "msg": "s5 字幕の行「稼ぐ場所を変える」8字（13字以内）"
+  },
+  {
+   "status": "PASS",
+   "code": "N4",
+   "msg": "s5 字幕「稼ぐ場所を変える」が声に含まれる"
+  },
+  {
+   "status": "PASS",
+   "code": "N6",
+   "msg": "s5 画像の役割 diagram"
+  },
+  {
+   "status": "PASS",
+   "code": "N3",
+   "msg": "s6 字幕 1行（最大2行）"
+  },
+  {
+   "status": "PASS",
+   "code": "N3",
+   "msg": "s6 字幕の行「どこで稼ぐ？」5字（13字以内）"
+  },
+  {
+   "status": "PASS",
+   "code": "N4",
+   "msg": "s6 字幕「どこで稼ぐ？」が声に含まれる"
+  },
+  {
+   "status": "PASS",
+   "code": "N6",
+   "msg": "s6 画像の役割 break"
+  },
+  {
+   "status": "PASS",
+   "code": "N7",
+   "msg": "締めが問い：「あなたなら、どこで稼ぐ？」"
+  },
+  {
+   "status": "PASS",
+   "code": "N7",
+   "msg": "予告の語が無い"
+  },
+  {
+   "status": "PASS",
+   "code": "N1",
+   "msg": "尺 17.5秒（15〜18秒）"
+  },
+  {
+   "status": "PASS",
+   "code": "N5",
+   "msg": "s1 字幕の表示 2.28秒（0.8秒以上）"
+  },
+  {
+   "status": "PASS",
+   "code": "N5",
+   "msg": "s1 字幕の速さ 7字/2.28秒＝3.1字/秒（4字以内）"
+  },
+  {
+   "status": "PASS",
+   "code": "N5",
+   "msg": "s2 字幕の表示 3.24秒（0.8秒以上）"
+  },
+  {
+   "status": "PASS",
+   "code": "N5",
+   "msg": "s2 字幕の速さ 10字/3.24秒＝3.1字/秒（4字以内）"
+  },
+  {
+   "status": "PASS",
+   "code": "N5",
+   "msg": "s3 字幕の表示 3.20秒（0.8秒以上）"
+  },
+  {
+   "status": "PASS",
+   "code": "N5",
+   "msg": "s3 字幕の速さ 8字/3.20秒＝2.5字/秒（4字以内）"
+  },
+  {
+   "status": "PASS",
+   "code": "N5",
+   "msg": "s4 字幕の表示 2.80秒（0.8秒以上）"
+  },
+  {
+   "status": "PASS",
+   "code": "N5",
+   "msg": "s4 字幕の速さ 7字/2.80秒＝2.5字/秒（4字以内）"
+  },
+  {
+   "status": "PASS",
+   "code": "N5",
+   "msg": "s5 字幕の表示 3.56秒（0.8秒以上）"
+  },
+  {
+   "status": "PASS",
+   "code": "N5",
+   "msg": "s5 字幕の速さ 8字/3.56秒＝2.2字/秒（4字以内）"
+  },
+  {
+   "status": "PASS",
+   "code": "N5",
+   "msg": "s6 字幕の表示 2.40秒（0.8秒以上）"
+  },
+  {
+   "status": "PASS",
+   "code": "N5",
+   "msg": "s6 字幕の速さ 5字/2.40秒＝2.1字/秒（4字以内）"
+  },
+  {
+   "status": "PASS",
+   "code": "N8",
+   "msg": "静止の最長 1.50秒（3秒未満）"
+  },
+  {
+   "status": "PASS",
+   "code": "N9",
+   "msg": "ラウドネス -14.3 LUFS（−14±1）"
+  }
+ ],
+ "fail": 0
+}
