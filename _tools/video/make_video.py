@@ -86,6 +86,9 @@ def parse_args():
                    help="画面の要素にこの文字列があれば「答え」の効果音を鳴らす（--expr v1）")
     p.add_argument("--slide",        type=int,   action="append", dest="only_slides",
                    help="Only process this slide index (may repeat)")
+    p.add_argument("--narr-wav-dir", default="", dest="narr_wav_dir",
+                   help="声を VOICEVOX で作らず、このフォルダの b01.wav, b02.wav …（1スライド1ファイル）を使う。"
+                        "なぎ：チャツネが仕上げた音声（docs/nagi/handoff.md）")
     p.add_argument("--no-record",    action="store_true")
     p.add_argument("--voicevox-url", default="http://127.0.0.1:50021", dest="voicevox_url")
     p.add_argument("--width",        type=int,   default=1280)
@@ -940,8 +943,39 @@ class VideoBuilder:
               f"{len(self.sd.steps)} steps  "
               f"{len(self.sd.narrations)} narrations")
 
+    def _ext_audio(self):
+        """--narr-wav-dir：渡された音声ファイルを、そのままスライドの声にする（読み・文の区切りは使わない）"""
+        a = self.a
+        src = os.path.abspath(a.narr_wav_dir)
+        print(f"\n声：渡された音声ファイルを使う（{src}）")
+        self.audio_durs, self.para_durs, self.ext_hash = [], [], []
+        for ni, narr in enumerate(self.sd.narrations):
+            f = os.path.join(src, f'b{ni+1:02d}.wav')
+            if not os.path.exists(f):
+                sys.exit(f"音声ファイルが無い：{f}（ビートの数 {len(self.sd.narrations)} 本ぶん b01.wav〜 が要る）")
+            h = hashlib.md5(open(f, 'rb').read()).hexdigest()
+            wav = os.path.join(self.audio_dir, f'narr_{ni:02d}.wav')
+            subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', f, '-ar', '24000', '-ac', '1',
+                            '-c:a', 'pcm_s16le', wav], check=True)
+            dur = get_duration(wav)
+            print(f"  [{ni+1:02d}/{len(self.sd.narrations)}] b{ni+1:02d}.wav  {dur:.2f}s")
+            self.audio_durs.append(dur)
+            self.para_durs.append([dur])
+            self.ext_hash.append('ext:' + h)
+        with open(os.path.join(self.out_dir, 'built_readings.json'), 'w', encoding='utf-8') as fo:
+            json.dump({'source': 'external-audio', 'dir': a.narr_wav_dir,
+                       'files': self.ext_hash}, fo, ensure_ascii=False, indent=1)
+
+    def _nkey(self, ni):
+        a = self.a
+        if getattr(self, 'ext_hash', None):
+            return self.ext_hash[ni]
+        return _narr_hash(self.sd.narrations[ni], a.speaker, a.speed, a.sent_gap, a.para_gap)
+
     def gen_tts(self):
         a = self.a
+        if getattr(a, 'narr_wav_dir', ''):
+            return self._ext_audio()
         print(f"\nTTS  speaker={a.speaker} (玄野武宏)  speed={a.speed}  "
               f"sent-gap={a.sent_gap}s  para-gap={a.para_gap}s")
         try:
@@ -997,9 +1031,13 @@ class VideoBuilder:
         a = self.a
         # sentence start times (cached WAVs exist after gen_tts) for
         # content-matched narration sync
-        sent_starts = [compute_sent_starts(n, self.tts_cache, a.speaker,
-                                           a.speed, a.sent_gap, a.para_gap, first_slide=(i == 0))
-                       for i, n in enumerate(self.sd.narrations)]
+        if getattr(self, 'ext_hash', None):
+            # 渡された音声：文の区切りの時刻が無いので、要素はスライドの頭（声の始まり）に合わせる
+            sent_starts = [[(0.0, n)] for n in self.sd.narrations]
+        else:
+            sent_starts = [compute_sent_starts(n, self.tts_cache, a.speaker,
+                                               a.speed, a.sent_gap, a.para_gap, first_slide=(i == 0))
+                           for i, n in enumerate(self.sd.narrations)]
         self.schedules = build_schedule(
             self.sd, self.audio_durs, self.para_durs,
             lead=a.lead, step_gap=a.step_gap,
@@ -1044,7 +1082,7 @@ class VideoBuilder:
             # 完成尺が変わらない事故になる（音声側narr_XX.wavにはハッシュ検証があるが
             # 録画側に無かった）。sidecarが無い/不一致なら必ず録り直す。
             slide_key = hashlib.md5(
-                f"{_narr_hash(self.sd.narrations[ni], a.speaker, a.speed, a.sent_gap, a.para_gap)}"
+                f"{self._nkey(ni)}"
                 f"|{a.width}x{a.height}|{a.intro:.2f}|{tail:.2f}|{a.lead:.2f}|{a.step_gap:.2f}"
                 f"|{(self.sd.look_hash or {}).get(self.sd.meta[sc.si].id, '')}"
                 f"|{[round(e.rel_t, 2) for e in sc.anim_events]}"

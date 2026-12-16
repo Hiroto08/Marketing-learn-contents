@@ -30,6 +30,13 @@ TEMPLATE = os.path.join(HERE, "nagi_template.html")
 ROLES = {"evidence": "証拠", "diagram": "図解", "scene": "場面", "break": "中断"}
 
 
+def hook_px(text, width=864, pad_em=0.9, top=96, low=72):
+    """常駐フックを1行に収める文字サイズ（全角1・半角0.62で幅を見積もる）。収まらなければ low で2行"""
+    units = sum(0.62 if ord(ch) < 0x2E80 else 1.0 for ch in text)
+    # 太字の実測に合わせて 5% と枠の余白ぶん控えめに見積もる（N10 がブラウザで1行かを確かめる）
+    return max(low, min(top, int((width - 8) / (units * 1.05 + pad_em + 0.2))))
+
+
 def data_uri(path):
     mt = mimetypes.guess_type(path)[0] or "image/png"
     return f"data:{mt};base64," + base64.b64encode(open(path, "rb").read()).decode()
@@ -40,6 +47,7 @@ def main(d):
     spec = json.load(open(f"{d}/nagi.json", encoding="utf-8"))
     tpl = open(TEMPLATE, encoding="utf-8").read().replace("SHORTS_TITLE", html.escape(spec["title"]))
     hook = html.escape(spec["hook"])
+    hpx = hook_px(spec["hook"])
     out, steps, meta, narr = [], [], [], []
     for i, b in enumerate(spec["beats"], 1):
         role = b["role"]
@@ -50,7 +58,7 @@ def main(d):
             vis = (f'<div class="ph"><div class="role">{ROLES[role]}（仮）</div>'
                    f'<div class="lab">{html.escape(b.get("label", ""))}</div></div>')
         out.append(f'<section class="slide" id="s{i}" data-role="{role}">\n'
-                   f'  <div class="hook">{hook}</div>\n'
+                   f'  <div class="hook" style="font-size:{hpx}px">{hook}</div>\n'
                    f'  <div class="se visual" id="s{i}-v">{vis}</div>\n'
                    f'  <div class="capzone"><div class="se cap" id="s{i}-c">{b["caption"]}</div></div>\n'
                    f'</section>\n')

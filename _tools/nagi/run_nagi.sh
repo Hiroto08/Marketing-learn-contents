@@ -4,6 +4,7 @@
 #   bash _tools/nagi/run_nagi.sh <dir>
 #
 # 入力：<dir>/nagi.json（チャツネの1セットを写したもの。書き方は build_nagi.py の冒頭）
+#       <dir>/voice/b01.wav…（あれば。チャツネが仕上げたビートごとの声。無ければ VOICEVOX の仮の声）
 #       <dir>/script.md の「## 数字の確認」（数字の2ソース。check_facts.py）
 # 出力：<dir>/<名前>_final.mp4・<dir>/nagi_record.json・かかった時間
 # 計画：docs/nagi/production-plan.md
@@ -25,17 +26,27 @@ python3 _tools/nagi/build_nagi.py "$D"
 
 step "2/4 検査（ビルド前：字幕・フック・締め／読み／数字／文章）"
 python3 _tools/nagi/check_nagi.py "$D"
-python3 _tools/checks/check_readings.py "$D"
+VOICE_ARGS=()
+if ls "$D"/voice/b*.wav >/dev/null 2>&1; then
+  echo "── 声：チャツネの音声ファイル（$D/voice/）を使う。読みはチャツネ側で確定済みとして、読みの検査は参考表示だけ ──"
+  python3 _tools/checks/check_readings.py "$D" || echo "  （参考：上の読みの指摘は、渡された音声では起きていないことを耳で確かめる）"
+  VOICE_ARGS=(--narr-wav-dir "$D/voice")
+else
+  python3 _tools/checks/check_readings.py "$D"
+  echo "── 声：音声ファイルが無いので、VOICEVOX で仮の声をビートごとに作る（本番と同じ入力口を通す） ──"
+  python3 _tools/nagi/placeholder_voice.py "$D" "$D/.work/voice_tmp"
+  VOICE_ARGS=(--narr-wav-dir "$D/.work/voice_tmp")
+fi
 python3 _tools/checks/check_facts.py "$D"
 
 SPK="$(python3 -c "import json,sys;print(json.load(open(sys.argv[1]))['voice']['speaker'])" "$D/nagi.json")"
 SPD="$(python3 -c "import json,sys;print(json.load(open(sys.argv[1]))['voice'].get('speed',1.15))" "$D/nagi.json")"
-step "3/4 書き出し（1080x1920・声 speaker=$SPK speed=$SPD）"
+step "3/4 書き出し（1080x1920・声 ${VOICE_ARGS[1]:-VOICEVOX speaker=$SPK speed=$SPD}）"
 python3 _tools/video/make_video.py "$D/stage.html" \
   --out "$D" --speaker "$SPK" --speed "$SPD" \
   --lead 0.0 --intro 0.0 --outro 0.12 --final-outro 0.6 --sent-gap 0.2 \
   --width 1080 --height 1920 \
-  --bgm _assets/audio/bgm_calm_loop.wav
+  --bgm _assets/audio/bgm_calm_loop.wav "${VOICE_ARGS[@]}"
 
 step "4/4 検査（ビルド後：尺・字幕の時間・静止・音量）"
 F="$(ls "$D"/*_final.mp4 | head -1)"

@@ -40,14 +40,15 @@ html,body{margin:0;padding:0;background:var(--kinari);width:1080px;height:1920px
   font-family:'Noto Sans JP','Noto Sans CJK JP','Hiragino Kaku Gothic ProN',sans-serif;color:var(--ink);}
 /* 録画時は make_video.py が html,body の背景を暗色に固定するので、生成りは stage とスライドに持たせる */
 #stage-wrap{position:relative;width:1080px;height:1920px;background:var(--kinari);}
-.slide{position:absolute;inset:0;display:none;background:var(--kinari);}
-.slide.active{display:block;}
-/* 常駐フック：全スライドに同じ要素を置く（.se でない＝動かない・常に見える） */
-.hook{position:absolute;top:var(--safe-top);left:var(--safe-x);right:168px;
-  font-weight:900;font-size:76px;line-height:1.2;color:var(--kinari);background:var(--terra);
-  padding:.28em .5em;border-radius:24px;text-align:center;}
-/* 画像の枠（役割：証拠／図解／場面／中断） */
-.visual{position:absolute;top:380px;left:var(--safe-x);right:168px;height:720px;border-radius:36px;
+/* 縦の流れ：常駐フック → 画像 → 同期字幕。フックが2行になっても、画像と字幕は下へずれるだけで重ならない */
+.slide{position:absolute;inset:0;display:none;background:var(--kinari);flex-direction:column;gap:32px;
+  padding:var(--safe-top) 168px var(--safe-bottom) var(--safe-x);}
+.slide.active{display:flex;}
+/* 常駐フック：全スライドに同じ要素を置く（.se でない＝動かない・常に見える）。大きく */
+.hook{flex:0 0 auto;font-weight:900;font-size:96px;line-height:1.15;color:var(--kinari);background:var(--terra);
+  padding:.25em .45em;border-radius:24px;text-align:center;}
+/* 画像の枠（役割：証拠／図解／場面／中断）。残りの高さを使う */
+.visual{flex:1 1 auto;min-height:440px;border-radius:36px;
   overflow:hidden;background:#EADFCF;display:flex;align-items:center;justify-content:center;}
 .visual img{width:100%;height:100%;object-fit:cover;animation:nagiDrift 6s ease-in-out infinite alternate;}
 @keyframes nagiDrift{from{transform:scale(1.0)}to{transform:scale(1.06)}}
@@ -55,10 +56,9 @@ html,body{margin:0;padding:0;background:var(--kinari);width:1080px;height:1920px
   border:6px dashed var(--terra);border-radius:36px;animation:nagiDrift 6s ease-in-out infinite alternate;}
 .ph .role{font-weight:900;font-size:44px;color:var(--kinari);background:var(--terra-d);padding:.2em .8em;border-radius:999px;}
 .ph .lab{font-weight:500;font-size:52px;color:var(--muted);text-align:center;padding:0 1em;}
-/* 同期字幕：中央やや下・1行10〜13字・最大2行 */
-.capzone{position:absolute;top:1150px;left:var(--safe-x);right:168px;height:330px;
-  display:flex;align-items:center;justify-content:center;}
-.cap{font-weight:900;font-size:76px;line-height:1.3;text-align:center;color:var(--ink);
+/* 同期字幕：中央やや下・1行10〜13字・最大2行（フック・画像と別の位置） */
+.capzone{flex:0 0 260px;display:flex;align-items:center;justify-content:center;}
+.cap{font-weight:900;font-size:68px;line-height:1.3;text-align:center;color:var(--ink);
   text-shadow:0 0 10px var(--kinari),0 0 4px var(--kinari);}
 .cap .hi{color:var(--terra);}
 /* ══ 録画用ハートビート（触らない） ══

@@ -1,0 +1,57 @@
+{
+ "title": "収益196円からの実験（看板回）",
+ "_note": "社長承認済みの看板回サンプル（チャツネ 2026-12-16）。声は voice/b01.wav〜b07.wav が届くまで VOICEVOX の仮。画像は役割の仮カード。（間）は声のファイル側で入れる。",
+ "hook": "収益196円からの実験",
+ "voice": {
+  "speaker": 8,
+  "speed": 1.2
+ },
+ "closing_question": false,
+ "closing_note": "社長承認済みの看板回サンプル。決め台詞「次いこ。」で終える型",
+ "beats": [
+  {
+   "narration": "アプリ4本、収益196円。",
+   "caption": "収益196円",
+   "role": "evidence",
+   "label": "収益画面のスクショ（4本・196円）",
+   "min_sec": 0
+  },
+  {
+   "narration": "缶コーヒー1本分。",
+   "caption": "缶コーヒー",
+   "role": "diagram",
+   "label": "196円＝缶コーヒー1本"
+  },
+  {
+   "narration": "原因は、見つけてもらう努力不足。",
+   "caption": "見つけてもらう努力",
+   "role": "diagram",
+   "label": "作った → 見つけてもらえない"
+  },
+  {
+   "narration": "広告費0円のまま、毎日数字を出して伸ばします。",
+   "caption": "広告費0円のまま",
+   "role": "diagram",
+   "label": "毎日の数字（実験ログ）"
+  },
+  {
+   "narration": "小さいけど、誰かが使ってくれた証拠。",
+   "caption": "使ってくれた証拠",
+   "role": "scene",
+   "label": "実験室デスクのなぎ"
+  },
+  {
+   "narration": "嬉しい。",
+   "caption": "嬉しい",
+   "role": "scene",
+   "label": "なぎの表情（泣きぼくろ）",
+   "min_sec": 1.5
+  },
+  {
+   "narration": "まず1,000円。つぎ、いこ。",
+   "caption": "まず1,000円",
+   "role": "diagram",
+   "label": "196円 → 1,000円 → サーバー代"
+  }
+ ]
+}

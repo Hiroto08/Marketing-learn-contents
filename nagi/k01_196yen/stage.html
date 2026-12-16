@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<title>収益196円からの実験（看板回）</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@500;900&display=swap" rel="stylesheet">
+<style>
+/* ══════════════════════════════════════════════════════════════
+   ENGINE（big style の 02_intermediate/ep08 等から不変のまま移植。
+   触らない：keyframes / rv-* / .se の初期非表示契約は本編と共通）
+═══════════════════════════════════════════════════════════════ */
+@keyframes fadeIn  { from{opacity:0}                           to{opacity:1} }
+@keyframes slideUp { from{opacity:0;transform:translateY(22px)} to{opacity:1;transform:none} }
+@keyframes slideL  { from{opacity:0;transform:translateX(28px)}  to{opacity:1;transform:none} }
+@keyframes slideR  { from{opacity:0;transform:translateX(-28px)} to{opacity:1;transform:none} }
+@keyframes scaleIn { from{opacity:0;transform:scale(.9)}        to{opacity:1;transform:scale(1)} }
+@keyframes popIn   { from{opacity:0;transform:scale(.8)}        to{opacity:1;transform:scale(1)} }
+.rv-fade  { animation:fadeIn  .6s ease                        forwards }
+.rv-up    { animation:slideUp .55s cubic-bezier(.4,0,.2,1)    forwards }
+.rv-left  { animation:slideL  .55s cubic-bezier(.4,0,.2,1)    forwards }
+.rv-right { animation:slideR  .55s cubic-bezier(.4,0,.2,1)    forwards }
+.rv-scale { animation:scaleIn .65s cubic-bezier(.34,1.56,.64,1) forwards }
+.rv-pop   { animation:popIn   .5s  cubic-bezier(.34,1.56,.64,1) forwards }
+.se { opacity:0; }
+/* make_video.py の record() が element.style.opacity/transform/classList を
+   直接JSで叩く。この HTML 側は「初期状態が不可視」でありさえすればよい
+   （page.evaluate 内蔵のtickループが再生を担当。テンプレ側に別途JSは書かない）。*/
+
+/* ══════════════════════════════════════════════════════════════
+   STAGE（なぎ・縦型 1080x1920。docs/nagi/production-plan.md。エンジン部分は上下とも不変）
+   記憶資産（視覚）：テラコッタ＋生成り。字幕2層＝常駐フック（上）＋同期字幕（中央やや下）
+═══════════════════════════════════════════════════════════════ */
+:root{
+  --terra:#C65D3B; --terra-d:#9E4529; --kinari:#F4EDE1; --ink:#3A2A22; --muted:#7A6457;
+  --safe-top:192px; --safe-bottom:400px; --safe-x:48px;
+}
+*{box-sizing:border-box;}
+html,body{margin:0;padding:0;background:var(--kinari);width:1080px;height:1920px;overflow:hidden;
+  font-family:'Noto Sans JP','Noto Sans CJK JP','Hiragino Kaku Gothic ProN',sans-serif;color:var(--ink);}
+/* 録画時は make_video.py が html,body の背景を暗色に固定するので、生成りは stage とスライドに持たせる */
+#stage-wrap{position:relative;width:1080px;height:1920px;background:var(--kinari);}
+/* 縦の流れ：常駐フック → 画像 → 同期字幕。フックが2行になっても、画像と字幕は下へずれるだけで重ならない */
+.slide{position:absolute;inset:0;display:none;background:var(--kinari);flex-direction:column;gap:32px;
+  padding:var(--safe-top) 168px var(--safe-bottom) var(--safe-x);}
+.slide.active{display:flex;}
+/* 常駐フック：全スライドに同じ要素を置く（.se でない＝動かない・常に見える）。大きく */
+.hook{flex:0 0 auto;font-weight:900;font-size:96px;line-height:1.15;color:var(--kinari);background:var(--terra);
+  padding:.25em .45em;border-radius:24px;text-align:center;}
+/* 画像の枠（役割：証拠／図解／場面／中断）。残りの高さを使う */
+.visual{flex:1 1 auto;min-height:440px;border-radius:36px;
+  overflow:hidden;background:#EADFCF;display:flex;align-items:center;justify-content:center;}
+.visual img{width:100%;height:100%;object-fit:cover;animation:nagiDrift 6s ease-in-out infinite alternate;}
+@keyframes nagiDrift{from{transform:scale(1.0)}to{transform:scale(1.06)}}
+.ph{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:28px;width:100%;height:100%;
+  border:6px dashed var(--terra);border-radius:36px;animation:nagiDrift 6s ease-in-out infinite alternate;}
+.ph .role{font-weight:900;font-size:44px;color:var(--kinari);background:var(--terra-d);padding:.2em .8em;border-radius:999px;}
+.ph .lab{font-weight:500;font-size:52px;color:var(--muted);text-align:center;padding:0 1em;}
+/* 同期字幕：中央やや下・1行10〜13字・最大2行（フック・画像と別の位置） */
+.capzone{flex:0 0 260px;display:flex;align-items:center;justify-content:center;}
+.cap{font-weight:900;font-size:68px;line-height:1.3;text-align:center;color:var(--ink);
+  text-shadow:0 0 10px var(--kinari),0 0 4px var(--kinari);}
+.cap .hi{color:var(--terra);}
+/* ══ 録画用ハートビート（触らない） ══
+   Chromiumのscreencastはdamage-based（画面に変化がある間だけフレームを送出）。
+   本編は背景装飾（浮遊ドット等）が常時ごく僅かに動くためフレームが途切れないが、
+   このテンプレートは静的背景なので、画面が完全静止するスライド（特にS1相当）で
+   1フレームも送出されずvideoトラックが空になる実害が確認された（tpadは最後の
+   フレームを複製する仕組みなので、フレームが0枚だと救えない）。
+   人の目に映らない極小の明滅を常時走らせ、damage detectionを継続的に発火させる。 */
+@keyframes __hb { 0%,100%{opacity:.008} 50%{opacity:.016} }
+#__heartbeat{position:fixed;top:0;left:0;width:2px;height:2px;background:#fff;
+  animation:__hb 2.4s linear infinite;pointer-events:none;z-index:9999;}
+</style>
+</head>
+<body>
+<div id="__heartbeat"></div>
+<div id="stage-wrap">
+<!-- ══ NAGI_STAGE_START ══ --><!-- nagi -->
+<section class="slide" id="s1" data-role="evidence">
+  <div class="hook" style="font-size:74px">収益196円からの実験</div>
+  <div class="se visual" id="s1-v"><div class="ph"><div class="role">証拠（仮）</div><div class="lab">収益画面のスクショ（4本・196円）</div></div></div>
+  <div class="capzone"><div class="se cap" id="s1-c">収益196円</div></div>
+</section>
+<section class="slide" id="s2" data-role="diagram">
+  <div class="hook" style="font-size:74px">収益196円からの実験</div>
+  <div class="se visual" id="s2-v"><div class="ph"><div class="role">図解（仮）</div><div class="lab">196円＝缶コーヒー1本</div></div></div>
+  <div class="capzone"><div class="se cap" id="s2-c">缶コーヒー</div></div>
+</section>
+<section class="slide" id="s3" data-role="diagram">
+  <div class="hook" style="font-size:74px">収益196円からの実験</div>
+  <div class="se visual" id="s3-v"><div class="ph"><div class="role">図解（仮）</div><div class="lab">作った → 見つけてもらえない</div></div></div>
+  <div class="capzone"><div class="se cap" id="s3-c">見つけてもらう努力</div></div>
+</section>
+<section class="slide" id="s4" data-role="diagram">
+  <div class="hook" style="font-size:74px">収益196円からの実験</div>
+  <div class="se visual" id="s4-v"><div class="ph"><div class="role">図解（仮）</div><div class="lab">毎日の数字（実験ログ）</div></div></div>
+  <div class="capzone"><div class="se cap" id="s4-c">広告費0円のまま</div></div>
+</section>
+<section class="slide" id="s5" data-role="scene">
+  <div class="hook" style="font-size:74px">収益196円からの実験</div>
+  <div class="se visual" id="s5-v"><div class="ph"><div class="role">場面（仮）</div><div class="lab">実験室デスクのなぎ</div></div></div>
+  <div class="capzone"><div class="se cap" id="s5-c">使ってくれた証拠</div></div>
+</section>
+<section class="slide" id="s6" data-role="scene">
+  <div class="hook" style="font-size:74px">収益196円からの実験</div>
+  <div class="se visual" id="s6-v"><div class="ph"><div class="role">場面（仮）</div><div class="lab">なぎの表情（泣きぼくろ）</div></div></div>
+  <div class="capzone"><div class="se cap" id="s6-c">嬉しい</div></div>
+</section>
+<section class="slide" id="s7" data-role="diagram">
+  <div class="hook" style="font-size:74px">収益196円からの実験</div>
+  <div class="se visual" id="s7-v"><div class="ph"><div class="role">図解（仮）</div><div class="lab">196円 → 1,000円 → サーバー代</div></div></div>
+  <div class="capzone"><div class="se cap" id="s7-c">まず1,000円</div></div>
+</section>
+<!-- ══ NAGI_STAGE_END ══ -->
+</div>
+<script>
+/* make_video.py 互換の最小データ契約（本編と同一形式）。
+   yt-shorts-designer が SLIDES_META / STEPS / NARRATIONS / TOTAL_SECS を実データに差し替える。
+   再生ロジック自体は make_video.py の record() 内 page.evaluate が担うため、ここには書かない。 */
+const SLIDES_META = [
+  {id:'s1', start:0.0, end:1.0},
+  {id:'s2', start:1.0, end:2.0},
+  {id:'s3', start:2.0, end:3.0},
+  {id:'s4', start:3.0, end:4.0},
+  {id:'s5', start:4.0, end:5.0},
+  {id:'s6', start:5.0, end:6.0},
+  {id:'s7', start:6.0, end:7.0},
+];
+const STEPS = [
+  {si:0, t:0.0, ids:['s1-v'], anim:'rv-scale'},
+  {si:0, t:0.1, ids:['s1-c'], anim:'rv-fade'},
+  {si:1, t:1.0, ids:['s2-v'], anim:'rv-scale'},
+  {si:1, t:1.1, ids:['s2-c'], anim:'rv-fade'},
+  {si:2, t:2.0, ids:['s3-v'], anim:'rv-scale'},
+  {si:2, t:2.1, ids:['s3-c'], anim:'rv-fade'},
+  {si:3, t:3.0, ids:['s4-v'], anim:'rv-scale'},
+  {si:3, t:3.1, ids:['s4-c'], anim:'rv-fade'},
+  {si:4, t:4.0, ids:['s5-v'], anim:'rv-scale'},
+  {si:4, t:4.1, ids:['s5-c'], anim:'rv-fade'},
+  {si:5, t:5.0, ids:['s6-v'], anim:'rv-scale'},
+  {si:5, t:5.1, ids:['s6-c'], anim:'rv-fade'},
+  {si:6, t:6.0, ids:['s7-v'], anim:'rv-scale'},
+  {si:6, t:6.1, ids:['s7-c'], anim:'rv-fade'},
+];
+const NARRATIONS = [
+  `アプリ4本、収益196円。`,
+  `缶コーヒー1本分。`,
+  `原因は、見つけてもらう努力不足。`,
+  `広告費0円のまま、毎日数字を出して伸ばします。`,
+  `小さいけど、誰かが使ってくれた証拠。`,
+  `嬉しい。`,
+  `まず1,000円。つぎ、いこ。`,
+];
+const TOTAL_SECS = 7;
+</script>
+</body>
+</html>

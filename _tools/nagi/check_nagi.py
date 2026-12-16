@@ -10,9 +10,10 @@ N3 同期字幕：1行13字以内・最大2行（1行10字未満は警告のみ�
 N4 同期字幕の語が声に含まれる（字幕＝声の要約。各行が、そのビートのナレーションの一部）
 N5 字幕の表示 0.8秒以上・1秒4字以内（ビルド後。ビートの実測の長さで測る）
 N6 画像の役割が決まっている（証拠／図解／場面／中断）・同じ役割が3つ続かない（警告）
-N7 締め：最後のビートは問い（？で終わる）・予告の語が無い
+N7 締め：最後のビートは問い（？で終わる）・予告の語が無い。承認済みの型で問いで終えない回は nagi.json に "closing_question": false と理由（WARN）
 N8 静止 3秒以上が無い（ビルド後。check_expr と同じ測り方）
 N9 ラウドネス −14±1 LUFS（ビルド後）
+N10 レイアウト（ブラウザで測る）：フック・画像・字幕が重ならない／フックは2行まで・字幕は2行まで／画面の外にはみ出さない
 """
 import argparse
 import glob
@@ -47,6 +48,36 @@ def beat_durations(d, n):
     return out
 
 
+def layout(d):
+    """stage.html を開き、スライドごとに要素の位置を測る"""
+    from playwright.sync_api import sync_playwright
+    out = []
+    with sync_playwright() as p:
+        b = p.chromium.launch()
+        pg = b.new_page(viewport={"width": 1080, "height": 1920})
+        pg.goto("file://" + os.path.abspath(f"{d}/stage.html"))
+        pg.wait_for_timeout(600)
+        n = pg.evaluate("document.querySelectorAll('section.slide').length")
+        for i in range(1, n + 1):
+            r = pg.evaluate("""(i) => {
+              document.querySelectorAll('section.slide').forEach(s => s.classList.remove('active'));
+              const s = document.getElementById('s' + i); s.classList.add('active');
+              s.querySelectorAll('.se').forEach(e => { e.style.opacity = 1; });
+              const R = q => { const e = s.querySelector(q).getBoundingClientRect(); return [e.top, e.bottom, e.left, e.right]; };
+              const lh = q => parseFloat(getComputedStyle(s.querySelector(q)).lineHeight);
+              const h = s.querySelector('.hook'), c = s.querySelector('.cap');
+              return {hook: R('.hook'), vis: R('.visual'), cap: R('.cap'), zone: R('.capzone'),
+                      hookLines: Math.round((h.clientHeight - parseFloat(getComputedStyle(h).paddingTop) * 2) / lh('.hook')),
+                      capLines: Math.round(c.clientHeight / lh('.cap'))};
+            }""", i)
+            ok = (r["hook"][1] <= r["vis"][0] + 0.5 and r["vis"][1] <= r["cap"][0] + 0.5
+                  and r["cap"][1] <= 1920 - 400 + 0.5 and r["hook"][0] >= 191.5)
+            out.append((f"s{i} 重なり・はみ出し無し（フック {r['hook'][0]:.0f}〜{r['hook'][1]:.0f}・画像 {r['vis'][0]:.0f}〜{r['vis'][1]:.0f}・字幕 {r['cap'][0]:.0f}〜{r['cap'][1]:.0f}）", ok))
+            out.append((f"s{i} フック {r['hookLines']}行・字幕 {r['capLines']}行（どちらも2行まで）", r["hookLines"] <= 2 and r["capLines"] <= 2))
+        b.close()
+    return out
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("dir")
@@ -77,8 +108,14 @@ def main():
         if i >= 3 and beats[i - 1]["role"] == beats[i - 2]["role"] == beats[i - 3]["role"]:
             put(False, "N6", f"s{i - 2}〜s{i} 同じ役割が3つ続く（{b['role']}）", warn=True)
     last = beats[-1]["narration"].strip()
-    put(last.endswith("？") or last.endswith("?"), "N7", f"締めが問い：「{last[-16:]}」")
+    if spec.get("closing_question", True):
+        put(last.endswith("？") or last.endswith("?"), "N7", f"締めが問い：「{last[-16:]}」")
+    else:
+        put(False, "N7", f"締めが問いでない（nagi.json の closing_question=false：{spec.get('closing_note', '理由なし')}）", warn=True)
     put(not re.search(r"次回|続きは|お楽しみに", "".join(b["narration"] for b in beats)), "N7", "予告の語が無い")
+
+    for msg, ok in layout(d):
+        put(ok, "N10", msg)
 
     if a.mp4:
         dur = float(subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", a.mp4],
