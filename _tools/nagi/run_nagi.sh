@@ -32,6 +32,25 @@ if ls "$D"/voice/b*.wav >/dev/null 2>&1; then
   echo "── 声：チャツネの音声ファイル（$D/voice/）を使う。読みはチャツネ側で確定済みとして、読みの検査は参考表示だけ ──"
   python3 _tools/checks/check_readings.py "$D" || echo "  （参考：上の読みの指摘は、渡された音声では起きていないことを耳で確かめる）"
   VOICE_ARGS=(--narr-wav-dir "$D/voice")
+  # nagi.json の pause_after（声のあとの無音）を、声のファイルを変えずに写しへ足す
+  if python3 - "$D" <<'PY'
+import json, os, shutil, subprocess, sys
+d = sys.argv[1]
+beats = json.load(open(f"{d}/nagi.json", encoding="utf-8"))["beats"]
+if not any(b.get("pause_after") for b in beats):
+    sys.exit(1)
+o = f"{d}/.work/voice_pad"
+os.makedirs(o, exist_ok=True)
+for i, b in enumerate(beats, 1):
+    src, dst = f"{d}/voice/b{i:02d}.wav", f"{o}/b{i:02d}.wav"
+    p = float(b.get("pause_after", 0))
+    if p > 0:
+        subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", src, "-af", f"apad=pad_dur={p}", dst], check=True)
+        print(f"  b{i:02d}: 声のあとに {p}秒の間")
+    else:
+        shutil.copyfile(src, dst)
+PY
+  then VOICE_ARGS=(--narr-wav-dir "$D/.work/voice_pad"); fi
 else
   python3 _tools/checks/check_readings.py "$D"
   echo "── 声：音声ファイルが無いので、VOICEVOX で仮の声をビートごとに作る（本番と同じ入力口を通す） ──"

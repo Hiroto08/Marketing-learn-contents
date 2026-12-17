@@ -1,7 +1,7 @@
 {
- "title": "収益196円からの実験（看板回）",
- "_note": "社長承認済みの看板回。声はチャツネが案Aで仕上げた voice/b01〜b07.wav をそのまま使う（2026-12-16 受領）。画像はチャツネ提供の assets/（なぎの生成画像4枚）。ため息・「ふぅ」は入れない（間は声のファイル内の無音）。 v3（社長フィードバック 12/16）：画像は3枚・切り替え2回（数字を見る→デスクで考える・作業→喜ぶ）。同じ画像の区間はゆっくりズームが続く。チャツネの場面別の生成画像が届いたら image を差し替える。 v4（12/17）：チャツネ生成の場面画像 A（缶コーヒー＋管理画面）b1〜b2／B（デスクで考え作業）b3〜b4／C（喜んで前を向く）b5〜b7。",
- "hook": "収益196円からの実験",
+ "title": "個人開発アプリ｜月196円からの実験（看板回）",
+ "_note": "社長承認済みの看板回。v5（2026-12-17）：台本を Neon レビュー済みの案Aに差し替え。声はチャツネが仕上げた voice/b01〜b06.wav をそのまま使い、b01 のあとに短い間（pause_after）。画像は v4 の場面画像 A・B・C（切り替え2回・ゆっくりズーム）。ため息・「ふぅ」は入れない。",
+ "hook": "個人開発アプリ｜月196円からの実験",
  "voice": {
   "speaker": 8,
   "speed": 1.2
@@ -10,30 +10,18 @@
  "closing_note": "社長承認済みの看板回サンプル。決め台詞「次いこ。」で終える型",
  "beats": [
   {
-   "narration": "アプリ4本、収益196円。",
-   "caption": "収益196円",
+   "narration": "個人開発のアプリ4本、月の広告収益196円。",
+   "caption": "月の広告収益196円",
    "role": "evidence",
    "image": "assets/scene_a_numbers_coffee.jpg",
-   "focus": "58% 38%"
+   "focus": "58% 38%",
+   "pause_after": 0.4
   },
   {
    "narration": "缶コーヒー1本分。",
    "caption": "缶コーヒー",
    "role": "evidence",
    "image": "assets/scene_a_numbers_coffee.jpg"
-  },
-  {
-   "narration": "原因は、見つけてもらう努力不足。",
-   "caption": "見つけてもらう努力",
-   "role": "scene",
-   "image": "assets/scene_b_desk_work.jpg",
-   "focus": "55% 32%"
-  },
-  {
-   "narration": "広告費0円のまま、毎日数字を出して伸ばします。",
-   "caption": "広告費0円のまま",
-   "role": "scene",
-   "image": "assets/scene_b_desk_work.jpg"
   },
   {
    "narration": "小さいけど、誰かが使ってくれた証拠。",
@@ -49,10 +37,18 @@
    "image": "assets/scene_c_forward.jpg"
   },
   {
-   "narration": "まず1,000円。次いこ。",
-   "caption": "まず1,000円",
-   "role": "scene",
-   "image": "assets/scene_c_forward.jpg"
+   "narration": "広告費0円のまま、まずは月1,000円のランチ代を目指します。",
+   "caption": "月1,000円のランチ代",
+   "role": "diagram",
+   "image": "assets/scene_b_desk_work.jpg",
+   "focus": "55% 32%"
+  },
+  {
+   "narration": "次いこ。",
+   "caption": "次いこ",
+   "role": "diagram",
+   "image": "assets/scene_b_desk_work.jpg"
   }
- ]
+ ],
+ "hook_approved": "社長承認済み（2026-12-17・Neonレビュー済みの案A）。「｜」で2行に分けて出す"
 }

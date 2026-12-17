@@ -5,7 +5,7 @@
     python3 _tools/nagi/check_nagi.py <dir> --mp4 X    # ビルド後（尺・字幕の時間・静止・音量）も
 
 N1 尺 15〜18秒（ビルド後）
-N2 常駐フック 13字以内
+N2 常駐フック 13字以内（「｜」で2行に分けた回は各行13字以内。全体が13字を超えるのは nagi.json の hook_approved に承認の理由があるときだけ＝WARN）
 N3 同期字幕：1行13字以内・最大2行（1行10字未満は警告のみ）
 N4 同期字幕の語が声に含まれる（字幕＝声の要約。各行が、そのビートのナレーションの一部）
 N5 字幕の表示 0.8秒以上・1秒4字以内（ビルド後。ビートの実測の長さで測る）
@@ -14,7 +14,8 @@ N7 締め：最後のビートは問い（？で終わる）・予告の語が�
 N8 静止 3秒以上が無い（ビルド後。check_expr と同じ測り方）
 N9 ラウドネス −14±1 LUFS（ビルド後）
 N11 画像の切り替え：使う画像は3枚まで・切り替えは3回まで（社長フィードバック 2026-12-16「切り替えが多すぎる」。同じ画像が続く区間は1枚）
-N10 レイアウト（ブラウザで測る）：フック・画像・字幕が重ならない／フックは2行まで・字幕は2行まで／画面の外にはみ出さない
+N10 レイアウト（ブラウザで測る）：フック・画像・字幕が重ならない／フックは2行まで・字幕は2行まで／画面の外にはみ出さない／
+    字幕・フックが勝手に折り返さない（行数＝書いた改行の数＋1。1字だけ次の行に落ちる事故を止める 2026-12-17）
 """
 import argparse
 import glob
@@ -69,12 +70,15 @@ def layout(d):
               const h = s.querySelector('.hook'), c = s.querySelector('.cap');
               return {hook: R('.hook'), vis: R('.visual'), cap: R('.cap'), zone: R('.capzone'),
                       hookLines: Math.round((h.clientHeight - parseFloat(getComputedStyle(h).paddingTop) * 2) / lh('.hook')),
-                      capLines: Math.round(c.clientHeight / lh('.cap'))};
+                      capLines: Math.round(c.clientHeight / lh('.cap')),
+                      capBr: c.querySelectorAll('br').length, hookBr: h.querySelectorAll('br').length};
             }""", i)
             ok = (r["hook"][1] <= r["vis"][0] + 0.5 and r["vis"][1] <= r["cap"][0] + 0.5
                   and r["cap"][1] <= 1920 - 400 + 0.5 and r["hook"][0] >= 191.5)
             out.append((f"s{i} 重なり・はみ出し無し（フック {r['hook'][0]:.0f}〜{r['hook'][1]:.0f}・画像 {r['vis'][0]:.0f}〜{r['vis'][1]:.0f}・字幕 {r['cap'][0]:.0f}〜{r['cap'][1]:.0f}）", ok))
             out.append((f"s{i} フック {r['hookLines']}行・字幕 {r['capLines']}行（どちらも2行まで）", r["hookLines"] <= 2 and r["capLines"] <= 2))
+            out.append((f"s{i} 字幕が書いた改行どおり（{r['capBr'] + 1}行のはず→{r['capLines']}行）", r["capLines"] == r["capBr"] + 1))
+            out.append((f"s{i} フックが書いた改行どおり（{r['hookBr'] + 1}行のはず→{r['hookLines']}行）", r["hookLines"] == r["hookBr"] + 1))
         b.close()
     return out
 
@@ -93,7 +97,16 @@ def main():
         res.append(("PASS" if ok else ("WARN" if warn else "FAIL"), code, msg))
 
     hk = spec["hook"]
-    put(len(norm(hk)) <= 13, "N2", f"常駐フック「{hk}」{len(norm(hk))}字（13字以内）")
+    hls = [x for x in hk.split("｜")]
+    put(len(hls) <= 2, "N2", f"常駐フック {len(hls)}行（2行まで）")
+    for x in hls:
+        put(len(norm(x)) <= 13, "N2", f"常駐フックの行「{x}」{len(norm(x))}字（13字以内）")
+    total = sum(len(norm(x)) for x in hls)
+    if total > 13:
+        if spec.get("hook_approved"):
+            put(False, "N2", f"常駐フック全体 {total}字（13字超。承認：{spec['hook_approved']}）", warn=True)
+        else:
+            put(False, "N2", f"常駐フック全体 {total}字（13字以内。超えるなら hook_approved に承認の理由）")
     for i, b in enumerate(beats, 1):
         ls = lines(b["caption"])
         put(len(ls) <= 2, "N3", f"s{i} 字幕 {len(ls)}行（最大2行）")

@@ -6,7 +6,7 @@
 nagi.json（チャツネが渡す「台本＋素材＋演出指定」の1セットを、この形に写す）:
 {
   "title": "動画のタイトル",
-  "hook": "常駐フック（13字以内）",
+  "hook": "常駐フック（13字以内）",                 # 「｜」で区切ると2行で出す（各行13字以内。社長承認時は hook_approved に理由）
   "voice": {"speaker": 8, "speed": 1.15},          # 声の案A（確定するまで仮の値）
   "beats": [                                       # 1ビート＝ナレーション1かたまり（話す順）
     {"narration": "読み上げる文（声）",
@@ -14,6 +14,7 @@ nagi.json（チャツネが渡す「台本＋素材＋演出指定」の1セッ�
      "role": "evidence | diagram | scene | break", # 画像の役割：証拠／図解／場面／中断
      "image": "assets/xxx.png",                    # 省略可。無ければ役割の仮カードを出す
      "focus": "50% 30%",                           # 省略可。写真のどこを見せるか（object-position）。ズームの中心にもなる
+     "pause_after": 0.4,                           # 省略可。声のあとに足す無音（秒）。声のファイル自体は変えない
      "zoom": 1.12,                                 # 省略可。同じ画像が続く区間の最後の拡大率（区間の最初のビートに書く）
      "label": "仮カードの説明（画像が届くまでの目印）"}
   ]
@@ -46,9 +47,9 @@ def hook_px(text, width=864, pad_em=0.9, top=96, low=72):
 GAP, LAST_GAP = 0.12, 0.6   # run_nagi.sh の --outro / --final-outro と同じ値
 
 
-def beat_secs(d, n):
+def beat_secs(d, n, pauses=None):
     """ビートごとの画面の長さ（声の実測＋余白）"""
-    out = []
+    out, pauses = [], pauses or [0] * n
     for i in range(1, n + 1):
         w = f"{d}/voice/b{i:02d}.wav"
         if os.path.exists(w):
@@ -56,7 +57,7 @@ def beat_secs(d, n):
                 sec = f.getnframes() / f.getframerate()
         else:
             sec = 2.0
-        out.append(sec + (LAST_GAP if i == n else GAP))
+        out.append(sec + float(pauses[i - 1]) + (LAST_GAP if i == n else GAP))
     return out
 
 
@@ -69,11 +70,12 @@ def main(d):
     d = d.rstrip("/")
     spec = json.load(open(f"{d}/nagi.json", encoding="utf-8"))
     tpl = open(TEMPLATE, encoding="utf-8").read().replace("SHORTS_TITLE", html.escape(spec["title"]))
-    hook = html.escape(spec["hook"])
-    hpx = hook_px(spec["hook"])
+    hook_lines = [x.strip() for x in spec["hook"].split("｜")]   # 「｜」は2行に分ける区切り
+    hook = "<br>".join(html.escape(x) for x in hook_lines)
+    hpx = min(hook_px(x) for x in hook_lines)
     out, steps, meta, narr, kf = [], [], [], [], []
     beats = spec["beats"]
-    secs = beat_secs(d, len(beats))
+    secs = beat_secs(d, len(beats), [b.get("pause_after", 0) for b in beats])
     # 同じ画像が続く区間（run）：[(最初のビート番号, 最後のビート番号)]
     run_of, k = {}, 0
     for i, b in enumerate(beats, 1):

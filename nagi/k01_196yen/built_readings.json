@@ -1,13 +1,12 @@
 {
  "source": "external-audio",
- "dir": "nagi/k01_196yen/voice",
+ "dir": "nagi/k01_196yen/.work/voice_pad",
  "files": [
-  "ext:7a5c351cba12364174cb1e52e33a3a1b",
-  "ext:7760bf9b01208fef64a5399c986750cd",
-  "ext:054fb18ca2114756fc8b599703daa4c4",
-  "ext:a090eab9e8c4b95732fbca46b8dd5af9",
-  "ext:73ef80bcadef0f61ffa62b11c58236a1",
-  "ext:d8653bdb08d134909f653568335d9d51",
-  "ext:e40a4cc48476602f876bca06951d2e5d"
+  "ext:f29ff545a696449fcbc7fb11dc96c9f3",
+  "ext:2e02eb5d091fcf1808c408e9e61f74fc",
+  "ext:7a29736494f81598c3c892271d4f8d6c",
+  "ext:3f481a90da79f07dbf220e6efe65d8c9",
+  "ext:1aaf4972283b47b650a22f5e58ebb9ce",
+  "ext:903f41721930fc49d307d67f587e1ab3"
  ]
 }
