@@ -48,7 +48,11 @@ GAP, LAST_GAP = 0.12, 0.6   # run_nagi.sh の --outro / --final-outro と同じ�
 
 
 def beat_secs(d, n, pauses=None):
-    """ビートごとの画面の長さ（声の実測＋余白）"""
+    """ビートごとの画面の長さ（声の実測＋余白）。一息の声（voice/full.wav）なら split_voice.py の切れ目どおり・余白なし"""
+    if os.path.exists(f"{d}/voice/full.wav") and os.path.exists(f"{d}/voice_cuts.json"):
+        secs = [b["sec"] for b in json.load(open(f"{d}/voice_cuts.json", encoding="utf-8"))["beats"]]
+        assert len(secs) == n, "voice_cuts.json のビート数が nagi.json と違う（split_voice.py を先に）"
+        return secs[:-1] + [secs[-1] + LAST_GAP]
     out, pauses = [], pauses or [0] * n
     for i in range(1, n + 1):
         w = f"{d}/voice/b{i:02d}.wav"
