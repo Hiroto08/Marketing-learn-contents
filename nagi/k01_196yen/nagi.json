@@ -1,6 +1,6 @@
 {
  "title": "収益196円からの実験（看板回）",
- "_note": "社長承認済みの看板回。声はチャツネが案Aで仕上げた voice/b01〜b07.wav をそのまま使う（2026-12-16 受領）。画像はチャツネ提供の assets/（なぎの生成画像4枚）。ため息・「ふぅ」は入れない（間は声のファイル内の無音）。 v3（社長フィードバック 12/16）：画像は3枚・切り替え2回（数字を見る→デスクで考える・作業→喜ぶ）。同じ画像の区間はゆっくりズームが続く。チャツネの場面別の生成画像が届いたら image を差し替える。",
+ "_note": "社長承認済みの看板回。声はチャツネが案Aで仕上げた voice/b01〜b07.wav をそのまま使う（2026-12-16 受領）。画像はチャツネ提供の assets/（なぎの生成画像4枚）。ため息・「ふぅ」は入れない（間は声のファイル内の無音）。 v3（社長フィードバック 12/16）：画像は3枚・切り替え2回（数字を見る→デスクで考える・作業→喜ぶ）。同じ画像の区間はゆっくりズームが続く。チャツネの場面別の生成画像が届いたら image を差し替える。 v4（12/17）：チャツネ生成の場面画像 A（缶コーヒー＋管理画面）b1〜b2／B（デスクで考え作業）b3〜b4／C（喜んで前を向く）b5〜b7。",
  "hook": "収益196円からの実験",
  "voice": {
   "speaker": 8,
@@ -13,43 +13,46 @@
    "narration": "アプリ4本、収益196円。",
    "caption": "収益196円",
    "role": "evidence",
-   "image": "assets/nagi_numbers.jpg"
+   "image": "assets/scene_a_numbers_coffee.jpg",
+   "focus": "58% 38%"
   },
   {
    "narration": "缶コーヒー1本分。",
    "caption": "缶コーヒー",
    "role": "evidence",
-   "image": "assets/nagi_numbers.jpg"
+   "image": "assets/scene_a_numbers_coffee.jpg"
   },
   {
    "narration": "原因は、見つけてもらう努力不足。",
    "caption": "見つけてもらう努力",
    "role": "scene",
-   "image": "assets/nagi_desk.jpg"
+   "image": "assets/scene_b_desk_work.jpg",
+   "focus": "55% 32%"
   },
   {
    "narration": "広告費0円のまま、毎日数字を出して伸ばします。",
    "caption": "広告費0円のまま",
    "role": "scene",
-   "image": "assets/nagi_desk.jpg"
+   "image": "assets/scene_b_desk_work.jpg"
   },
   {
    "narration": "小さいけど、誰かが使ってくれた証拠。",
    "caption": "使ってくれた証拠",
    "role": "scene",
-   "image": "assets/nagi_joy.jpg"
+   "image": "assets/scene_c_forward.jpg",
+   "focus": "52% 35%"
   },
   {
    "narration": "嬉しい。",
    "caption": "嬉しい",
    "role": "scene",
-   "image": "assets/nagi_joy.jpg"
+   "image": "assets/scene_c_forward.jpg"
   },
   {
    "narration": "まず1,000円。次いこ。",
    "caption": "まず1,000円",
    "role": "scene",
-   "image": "assets/nagi_joy.jpg"
+   "image": "assets/scene_c_forward.jpg"
   }
  ]
 }
